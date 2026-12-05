@@ -1,0 +1,2792 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SSO Manager • Enterprise Pro AI</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root{
+  --orange:#ff6600;
+  --orange-light:#ff8533;
+  --bg:#04070f;
+  --glass:rgba(14,22,40,0.82);
+  --glass-strong:rgba(21,32,56,0.94);
+  --border:rgba(255,255,255,0.12);
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --green:#10b981;
+  --red:#ef4444;
+  --blue:#3b82f6;
+  --yellow:#f59e0b;
+}
+
+*{box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif;-webkit-tap-highlight-color:transparent}
+
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 10% 4%, rgba(255,102,0,0.26) 0%, transparent 40%),
+    radial-gradient(circle at 90% 16%, rgba(59,130,246,0.16) 0%, transparent 44%),
+    radial-gradient(circle at 50% 96%, rgba(255,102,0,0.14) 0%, transparent 52%);
+  background-attachment:fixed;
+  color:var(--text);
+  min-height:100vh;
+  padding-bottom:112px;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes pulseGlow{
+  0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,0.5)}
+  50%{box-shadow:0 0 0 7px rgba(16,185,129,0)}
+}
+
+@keyframes badgeBounce{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.18)}
+}
+
+@keyframes shimmerBorder{
+  0%,100%{border-color:rgba(255,102,0,0.45)}
+  50%{border-color:rgba(255,165,90,0.85)}
+}
+
+@keyframes typingDots{
+  0%, 80%, 100%{transform:scale(0.65);opacity:0.4}
+  40%{transform:scale(1);opacity:1}
+}
+
+.typing-dot{
+  display:inline-block;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#ff8533;
+  animation:typingDots 1.3s infinite ease-in-out both;
+}
+.typing-dot:nth-child(2){animation-delay:0.2s}
+.typing-dot:nth-child(3){animation-delay:0.4s}
+
+.animate-page{animation:fadeUp 0.4s cubic-bezier(0.16,1,0.3,1)}
+.badge-pulse{animation:badgeBounce 1.4s infinite}
+
+.hero-banner{
+  position:relative;
+  min-height:220px;
+  border-radius:30px;
+  overflow:hidden;
+  background:linear-gradient(140deg, rgba(255,102,0,0.97) 0%, rgba(15,23,42,0.98) 66%, rgba(4,7,15,1) 100%);
+  border:1px solid rgba(255,255,255,0.2);
+  box-shadow:0 28px 65px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.35);
+}
+
+.hero-banner::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000") center/cover;
+  opacity:0.2;
+  mix-blend-mode:luminosity;
+  pointer-events:none;
+}
+
+.glass-card{
+  background:var(--glass);
+  backdrop-filter:blur(26px);
+  -webkit-backdrop-filter:blur(26px);
+  border:1px solid var(--border);
+  border-radius:28px;
+  box-shadow:0 24px 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+  transition:all 0.25s cubic-bezier(0.16,1,0.3,1);
+}
+
+.glass-card:hover{
+  border-color:rgba(255,255,255,0.18);
+}
+
+.profile-card{
+  background:linear-gradient(135deg, rgba(24,36,62,0.96) 0%, rgba(10,16,30,0.98) 100%);
+  border:1px solid rgba(255,102,0,0.35);
+  box-shadow:0 22px 48px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.14);
+}
+
+.om-avatar-ring{
+  position:relative;
+  width:72px;
+  height:72px;
+  border-radius:22px;
+  padding:2.5px;
+  background:linear-gradient(135deg, #ff944d, #ff6600, #cc4400);
+  box-shadow:0 12px 26px rgba(255,102,0,0.42);
+  animation:shimmerBorder 3s infinite;
+  flex-shrink:0;
+}
+
+.om-avatar-inner{
+  width:100%;
+  height:100%;
+  border-radius:19.5px;
+  overflow:hidden;
+  background:#111827;
+  position:relative;
+}
+
+.om-badge-tag{
+  position:absolute;
+  bottom:-5px;
+  right:-5px;
+  background:linear-gradient(135deg, #ff7a1f, #e64d00);
+  color:#ffffff;
+  font-size:9.5px;
+  font-weight:900;
+  letter-spacing:0.5px;
+  padding:2.5px 6px;
+  border-radius:8px;
+  border:2px solid #0b1220;
+  box-shadow:0 4px 10px rgba(0,0,0,0.5);
+}
+
+.pro-input{
+  width:100%;
+  padding:15px 16px 15px 46px;
+  background:rgba(5,9,18,0.94);
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:16px;
+  color:#fff;
+  font-size:14.5px;
+  outline:none;
+  transition:all 0.22s ease;
+}
+
+.pro-input:focus{
+  border-color:var(--orange);
+  background:rgba(10,17,32,0.99);
+  box-shadow:0 0 0 4px rgba(255,102,0,0.2);
+}
+
+.btn-primary{
+  background:linear-gradient(135deg, #ff7e26 0%, #ff5500 100%);
+  box-shadow:0 14px 32px rgba(255,102,0,0.42), inset 0 1px 0 rgba(255,255,255,0.35);
+  transition:all 0.22s cubic-bezier(0.16,1,0.3,1);
+}
+
+.btn-primary:hover:not(:disabled){
+  transform:translateY(-2px);
+  box-shadow:0 18px 40px rgba(255,102,0,0.58);
+}
+
+.btn-primary:active:not(:disabled){
+  transform:scale(0.98);
+}
+
+.btn-primary:disabled{
+  opacity:0.55;
+  cursor:not-allowed;
+}
+
+/* Mtindo mpya wa kadi za huduma ukifanana na mtindo wa Team Leader kwenye picha bila icon za zamani */
+.service-tile{
+  background:rgba(14,22,40,0.90);
+  backdrop-filter:blur(18px);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:16px 18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+  transition:all 0.25s cubic-bezier(0.16,1,0.3,1);
+  display:block;
+  text-decoration:none;
+  color:inherit;
+}
+
+.service-tile:hover{
+  transform:translateY(-3px);
+  border-color:rgba(255,102,0,0.6);
+  background:var(--glass-strong);
+  box-shadow:0 16px 35px rgba(0,0,0,0.45);
+}
+
+.service-tile:active{
+  transform:scale(0.98);
+}
+
+.chart-container{
+  position:relative;
+  width:100%;
+  max-width:600px;
+  margin-left:auto;
+  margin-right:auto;
+  height:235px;
+  max-height:280px;
+}
+
+.toast-banner{
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translate(-50%,-150px);
+  background:rgba(13,20,38,0.98);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.2);
+  z-index:99;
+  width:calc(100% - 36px);
+  max-width:430px;
+  transition:transform 0.36s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow:0 22px 48px rgba(0,0,0,0.7);
+}
+
+.toast-banner.show{
+  transform:translate(-50%,0);
+}
+
+.live-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#10b981;
+  animation:pulseGlow 2s infinite;
+}
+
+.chat-messages::-webkit-scrollbar{
+  width:4px;
+}
+.chat-messages::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,0.2);
+  border-radius:4px;
+}
+
+.admin-tabs::-webkit-scrollbar{
+  display:none;
+}
+
+.user-msg-bubble{
+  user-select:none;
+  -webkit-user-select:none;
+  transition:transform 0.18s ease, border-color 0.18s ease;
+}
+
+.user-msg-bubble.pressing{
+  transform:scale(0.97);
+  border-color:rgba(239,68,68,0.75);
+}
+</style>
+</head>
+
+<body class="antialiased selection:bg-orange-500 selection:text-white">
+
+<div id="notice" class="toast-banner px-5 py-3.5 rounded-2xl flex items-center justify-center gap-3 text-sm font-bold">
+  <span class="w-6 h-6 rounded-full bg-orange-500/25 text-orange-400 grid place-items-center text-xs font-black">!</span>
+  <span id="noticeText" class="text-slate-100"></span>
+</div>
+
+<div id="imageViewerModal" onclick="closeImageModal()" class="fixed inset-0 bg-black/90 backdrop-blur-xl z-50 hidden flex flex-col items-center justify-center p-4">
+  <div class="w-full max-w-[520px] flex justify-between items-center mb-3" onclick="event.stopPropagation()">
+    <span id="imageViewerCaption" class="text-xs font-extrabold text-orange-300 truncate pr-3">Aperçu de l'image</span>
+    <button type="button" onclick="closeImageModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-red-500 text-white grid place-items-center text-sm font-black transition">✕</button>
+  </div>
+  <img id="imageViewerImg" src="" alt="Aperçu agrandi" onclick="event.stopPropagation()" class="max-w-full max-h-[78vh] rounded-2xl border border-white/20 shadow-2xl object-contain">
+</div>
+
+<section id="authPage" class="max-w-[560px] mx-auto px-4 pt-6 animate-page">
+
+  <div class="hero-banner p-7 flex flex-col justify-end">
+    <div class="relative z-10">
+      <div class="inline-flex items-center gap-2 bg-black/50 backdrop-blur-md border border-white/25 px-3.5 py-1.5 rounded-full text-[10.5px] font-extrabold tracking-widest text-orange-200">
+        <span>★</span> ENTERPRISE PORTAL PRO
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black mt-3 tracking-tight text-white">SSO MANAGER</h1>
+      <p class="mt-1.5 text-white/90 text-sm font-medium">Plateforme Professionnelle Haute Performance</p>
+    </div>
+  </div>
+
+  <div class="glass-card p-6 sm:p-7 mt-5" id="loginBox">
+    <div class="flex items-center justify-between">
+      <div>
+        <h2 class="text-xl font-extrabold tracking-tight">Connexion Sécurisée</h2>
+        <p class="text-slate-400 text-xs sm:text-sm mt-1">Accédez à votre espace professionnel accrédité.</p>
+      </div>
+      <span class="w-11 h-11 rounded-2xl bg-orange-500/15 border border-orange-500/35 text-orange-400 grid place-items-center font-black text-base">◈</span>
+    </div>
+
+    <div class="mt-5">
+      <label class="block text-xs text-slate-300 mb-2 font-bold tracking-wide">Numéro de téléphone</label>
+      <div class="relative flex items-center">
+        <span class="absolute left-4 text-slate-400 pointer-events-none text-sm font-bold">☎</span>
+        <input id="loginPhone" type="tel" class="pro-input" placeholder="84XXXXXXXX" autocomplete="tel">
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <label class="block text-xs text-slate-300 mb-2 font-bold tracking-wide">Mot de passe</label>
+      <div class="relative flex items-center">
+        <span class="absolute left-4 text-slate-400 pointer-events-none text-sm font-bold">⚿</span>
+        <input id="loginPassword" type="password" class="pro-input pr-12" placeholder="Votre mot de passe" autocomplete="current-password">
+        <button type="button" onclick="togglePassword('loginPassword','eyeLogin')" aria-label="Afficher le mot de passe"
+          class="absolute right-2 w-10 h-10 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 grid place-items-center transition">
+          <span id="eyeLogin" class="text-sm font-bold">◉</span>
+        </button>
+      </div>
+    </div>
+
+    <button id="loginBtn" onclick="login()" class="btn-primary w-full mt-6 py-4 px-5 rounded-2xl text-white font-extrabold text-sm flex items-center justify-center gap-2.5">
+      <span>➔</span>
+      <span>Se connecter</span>
+    </button>
+
+    <div class="text-center text-slate-400 text-xs sm:text-sm mt-6">
+      Vous n'avez pas de compte ?
+      <a onclick="showRegister()" class="text-orange-400 font-extrabold cursor-pointer ml-1 hover:underline">Créer un compte</a>
+    </div>
+  </div>
+
+  <div class="glass-card p-6 sm:p-7 mt-5 hidden" id="registerBox">
+    <div class="flex items-center justify-between">
+      <div>
+        <h2 class="text-xl font-extrabold tracking-tight">Création de Compte</h2>
+        <p class="text-slate-400 text-xs sm:text-sm mt-1">Activation instantanée de votre accès agent.</p>
+      </div>
+      <span class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 grid place-items-center font-black text-base">✚</span>
+    </div>
+
+    <div class="mt-5">
+      <label class="block text-xs text-slate-300 mb-2 font-bold tracking-wide">Nom complet</label>
+      <div class="relative flex items-center">
+        <span class="absolute left-4 text-slate-400 pointer-events-none text-sm font-bold">☺</span>
+        <input id="regName" type="text" class="pro-input" placeholder="Votre nom complet" autocomplete="name">
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <label class="block text-xs text-slate-300 mb-2 font-bold tracking-wide">Numéro de téléphone</label>
+      <div class="relative flex items-center">
+        <span class="absolute left-4 text-slate-400 pointer-events-none text-sm font-bold">☎</span>
+        <input id="regPhone" type="tel" class="pro-input" placeholder="84XXXXXXXX" autocomplete="tel">
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <div class="flex justify-between items-center mb-2">
+        <label class="text-xs text-slate-300 font-bold tracking-wide">Mot de passe (8 caractères min.)</label>
+        <span id="pwdStrengthText" class="text-[11px] font-extrabold text-slate-500"></span>
+      </div>
+      <div class="relative flex items-center">
+        <span class="absolute left-4 text-slate-400 pointer-events-none text-sm font-bold">⚿</span>
+        <input id="regPassword" type="password" oninput="evaluatePasswordStrength(this.value)" class="pro-input pr-12" placeholder="Créer un mot de passe" autocomplete="new-password">
+        <button type="button" onclick="togglePassword('regPassword','eyeReg')" aria-label="Afficher le mot de passe"
+          class="absolute right-2 w-10 h-10 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 grid place-items-center transition">
+          <span id="eyeReg" class="text-sm font-bold">◉</span>
+        </button>
+      </div>
+      <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2.5 overflow-hidden">
+        <div id="pwdStrengthBar" class="h-full w-0 bg-red-500 transition-all duration-300 rounded-full"></div>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <label class="block text-xs text-slate-300 mb-2 font-bold tracking-wide">Confirmer le mot de passe</label>
+      <div class="relative flex items-center">
+        <span class="absolute left-4 text-slate-400 pointer-events-none text-sm font-bold">❖</span>
+        <input id="regConfirm" type="password" class="pro-input pr-12" placeholder="Confirmer le mot de passe" autocomplete="new-password">
+        <button type="button" onclick="togglePassword('regConfirm','eyeConfirm')" aria-label="Afficher le mot de passe"
+          class="absolute right-2 w-10 h-10 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 grid place-items-center transition">
+          <span id="eyeConfirm" class="text-sm font-bold">◉</span>
+        </button>
+      </div>
+    </div>
+
+    <button id="registerBtn" onclick="register()" class="btn-primary w-full mt-6 py-4 px-5 rounded-2xl text-white font-extrabold text-sm flex items-center justify-center gap-2.5">
+      <span>✔</span>
+      <span>Créer mon compte</span>
+    </button>
+
+    <div class="text-center text-slate-400 text-xs sm:text-sm mt-6">
+      Déjà inscrit ?
+      <a onclick="showLogin()" class="text-orange-400 font-extrabold cursor-pointer ml-1 hover:underline">Se connecter</a>
+    </div>
+  </div>
+</section>
+
+<section id="userPage" class="max-w-[560px] mx-auto px-4 pt-5 hidden animate-page">
+
+  <div class="flex justify-between items-center mb-5">
+    <div class="flex items-center gap-3 font-black text-xl tracking-tight">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 grid place-items-center text-white shadow-lg shadow-orange-500/35 text-base">
+        ⚡
+      </div>
+      <div>SSO <span class="text-orange-500">MANAGER</span></div>
+    </div>
+    <span class="bg-orange-500/15 border border-orange-500/40 text-orange-300 px-3.5 py-1.5 rounded-full text-[10.5px] font-black tracking-wider">
+      AGENT OM PRO
+    </span>
+  </div>
+
+  <div class="profile-card relative p-5 rounded-3xl flex items-center gap-4 overflow-hidden">
+    <div class="absolute left-0 top-5 bottom-5 w-1.5 rounded-r bg-gradient-to-b from-orange-400 to-orange-600"></div>
+
+    <div class="om-avatar-ring">
+      <div class="om-avatar-inner">
+        <canvas id="omAgentCanvas" width="144" height="144" class="w-full h-full object-cover block"></canvas>
+      </div>
+      <span class="om-badge-tag">OM</span>
+    </div>
+
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-1.5">
+        <b id="userName" class="text-base sm:text-lg font-black truncate text-white">Utilisateur</b>
+        <span class="w-4 h-4 rounded-full bg-orange-500 text-white text-[9px] font-black grid place-items-center shrink-0" title="Agent Certifié Orange Money">✔</span>
+      </div>
+      <div class="flex items-center gap-1.5 text-slate-200 text-xs font-bold mt-1">
+        <span class="text-orange-400">☎</span>
+        <span id="userPhone"></span>
+      </div>
+      <div class="flex items-center gap-2 mt-1.5">
+        <span class="live-dot"></span>
+        <span class="text-orange-200/90 text-[11px] font-bold">Agent Officiel Orange Money</span>
+      </div>
+    </div>
+
+    <button onclick="logout()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/35 text-red-300 hover:bg-red-500/25 hover:text-white text-xs font-extrabold transition shrink-0">
+      <span>⏻</span>
+      <span>Quitter</span>
+    </button>
+  </div>
+
+  <div class="flex justify-between items-center mt-7 mb-4">
+    <h2 class="text-lg font-black tracking-tight">Services Opérationnels</h2>
+    <span class="bg-orange-500/15 border border-orange-500/35 text-orange-300 px-3 py-1 rounded-full text-[10px] font-black tracking-wider">6 OUTILS</span>
+  </div>
+
+  <!-- Mtindo mpya wa orodha ya huduma ukifanana na muonekano wa malengo/targets uliotakiwa bila icon za pembeni -->
+  <div class="space-y-3">
+
+    <a class="service-tile" href="go:kaabu">
+      <div class="flex justify-between items-center mb-1.5">
+        <b class="text-sm font-extrabold text-white">Kaabu</b>
+        <span class="text-xs font-black text-orange-400">Accéder →</span>
+      </div>
+      <p class="text-[11px] text-slate-400 mb-2">Gestion & opérations Kaabu</p>
+      <div class="w-full bg-slate-800/80 h-1.5 rounded-full overflow-hidden">
+        <div class="bg-orange-500 h-full rounded-full" style="width: 75%;"></div>
+      </div>
+    </a>
+
+    <a class="service-tile" href="go:zebra">
+      <div class="flex justify-between items-center mb-1.5">
+        <b class="text-sm font-extrabold text-white">Zebra</b>
+        <span class="text-xs font-black text-orange-400">Accéder →</span>
+      </div>
+      <p class="text-[11px] text-slate-400 mb-2">Distribution & flotte Zebra</p>
+      <div class="w-full bg-slate-800/80 h-1.5 rounded-full overflow-hidden">
+        <div class="bg-orange-500 h-full rounded-full" style="width: 60%;"></div>
+      </div>
+    </a>
+
+    <a class="service-tile" href="go:reset_zeb">
+      <div class="flex justify-between items-center mb-1.5">
+        <b class="text-sm font-extrabold text-white">Reset Zebra</b>
+        <span class="text-xs font-black text-orange-400">Accéder →</span>
+      </div>
+      <p class="text-[11px] text-slate-400 mb-2">Réinitialisation code PIN</p>
+      <div class="w-full bg-slate-800/80 h-1.5 rounded-full overflow-hidden">
+        <div class="bg-orange-500 h-full rounded-full" style="width: 85%;"></div>
+      </div>
+    </a>
+
+    <a class="service-tile" href="go:reset_kab">
+      <div class="flex justify-between items-center mb-1.5">
+        <b class="text-sm font-extrabold text-white">Reset Kaabu</b>
+        <span class="text-xs font-black text-orange-400">Accéder →</span>
+      </div>
+      <p class="text-[11px] text-slate-400 mb-2">Déblocage & reset PIN</p>
+      <div class="w-full bg-slate-800/80 h-1.5 rounded-full overflow-hidden">
+        <div class="bg-orange-500 h-full rounded-full" style="width: 50%;"></div>
+      </div>
+    </a>
+
+    <a class="service-tile" href="go:kyc">
+      <div class="flex justify-between items-center mb-1.5">
+        <b class="text-sm font-extrabold text-white">Mise à jour KYC</b>
+        <span class="text-xs font-black text-orange-400">Accéder →</span>
+      </div>
+      <p class="text-[11px] text-slate-400 mb-2">Conformité des dossiers</p>
+      <div class="w-full bg-slate-800/80 h-1.5 rounded-full overflow-hidden">
+        <div class="bg-orange-500 h-full rounded-full" style="width: 90%;"></div>
+      </div>
+    </a>
+
+    <a class="service-tile" href="go:scanner">
+      <div class="flex justify-between items-center mb-1.5">
+        <b class="text-sm font-extrabold text-white">Scanner</b>
+        <span class="text-xs font-black text-orange-400">Accéder →</span>
+      </div>
+      <p class="text-[11px] text-slate-400 mb-2">Lecture rapide QR & Code</p>
+      <div class="w-full bg-slate-800/80 h-1.5 rounded-full overflow-hidden">
+        <div class="bg-orange-500 h-full rounded-full" style="width: 100%;"></div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="flex justify-between items-center mt-7 mb-4">
+    <div>
+      <h2 class="text-lg font-black tracking-tight">Statistiques des dossiers</h2>
+      <p id="lastSyncLabel" class="text-[11px] text-slate-400 font-semibold">Synchronisation en temps réel</p>
+    </div>
+    <button onclick="loadStats(true)" class="bg-slate-800/90 hover:bg-slate-700 border border-white/15 text-orange-400 px-3.5 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition">
+      <span>↻</span> Actualiser
+    </button>
+  </div>
+
+  <div class="glass-card p-5 sm:p-6">
+    <p class="text-xs text-slate-400 mb-3 leading-relaxed">
+      Répartition globale des demandes enregistrées par statut de traitement opérationnel.
+    </p>
+
+    <div class="chart-container">
+      <canvas id="statsChart"></canvas>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 mt-5">
+      <div class="bg-slate-950/90 p-4 rounded-2xl border border-white/10 hover:border-amber-500/45 transition">
+        <div class="flex items-center justify-between">
+          <small class="text-[10.5px] text-slate-400 font-black tracking-wider">EN ATTENTE</small>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shadow-sm shadow-amber-500"></span>
+        </div>
+        <b class="block text-2xl sm:text-3xl font-black mt-2 text-amber-400" id="nbAttente">0</b>
+      </div>
+
+      <div class="bg-slate-950/90 p-4 rounded-2xl border border-white/10 hover:border-blue-500/45 transition">
+        <div class="flex items-center justify-between">
+          <small class="text-[10.5px] text-slate-400 font-black tracking-wider">EN COURS</small>
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-sm shadow-blue-500"></span>
+        </div>
+        <b class="block text-2xl sm:text-3xl font-black mt-2 text-blue-400" id="nbCours">0</b>
+      </div>
+
+      <div class="bg-slate-950/90 p-4 rounded-2xl border border-white/10 hover:border-emerald-500/45 transition">
+        <div class="flex items-center justify-between">
+          <small class="text-[10.5px] text-slate-400 font-black tracking-wider">VALIDÉ</small>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500"></span>
+        </div>
+        <b class="block text-2xl sm:text-3xl font-black mt-2 text-emerald-400" id="nbValide">0</b>
+      </div>
+
+      <div class="bg-slate-950/90 p-4 rounded-2xl border border-white/10 hover:border-red-500/45 transition">
+        <div class="flex items-center justify-between">
+          <small class="text-[10.5px] text-slate-400 font-black tracking-wider">REJETÉ</small>
+          <span class="w-2.5 h-2.5 rounded-full bg-red-500 shadow-sm shadow-red-500"></span>
+        </div>
+        <b class="block text-2xl sm:text-3xl font-black mt-2 text-red-400" id="nbRejete">0</b>
+      </div>
+    </div>
+  </div>
+
+  <button onclick="openAIPage()" class="relative mt-5 w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-600 text-white font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-xl shadow-orange-500/30 hover:-translate-y-0.5 transition">
+    <i class="ri-robot-2-line text-lg"></i>
+    <span>Orange RDC AI • Live Chat</span>
+    <span id="aiUnreadBadgeMain" class="hidden ml-1 min-w-[24px] h-6 px-2 rounded-full bg-emerald-500 text-white border-2 border-slate-950 text-xs font-black grid place-items-center shadow-lg badge-pulse">0</span>
+  </button>
+
+</section>
+
+<section id="aiPage" class="max-w-[560px] mx-auto px-4 pt-5 hidden animate-page">
+
+  <div class="flex justify-between items-center mb-5">
+    <div class="flex items-center gap-3 font-black text-xl tracking-tight">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 grid place-items-center text-white shadow-lg shadow-orange-500/35 text-base">
+        <i class="ri-robot-2-line"></i>
+      </div>
+      <div>ORANGE <span class="text-orange-500">RDC AI</span></div>
+    </div>
+    <button onclick="goHome()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-800 border border-white/15 text-slate-300 hover:text-white text-xs font-extrabold transition">
+      <span>←</span>
+      <span>Retour</span>
+    </button>
+  </div>
+
+  <div class="glass-card p-5 sm:p-6 flex flex-col h-[650px] max-h-[80vh]">
+    <div class="flex items-center justify-between pb-4 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-orange-500/20 border border-orange-500/40 text-orange-400 grid place-items-center text-base">
+          <i class="ri-sparkling-2-line"></i>
+        </div>
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-white">Orange RDC AI • Live Chat</h2>
+          <p class="text-[11px] text-slate-400">Discussion en direct avec l'IA & SSO Admin</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="loadUserAIChatHistory(true)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-orange-400 text-[11px] font-extrabold flex items-center gap-1 transition" title="Synchroniser le chat en temps réel">
+          <span>↻</span>
+          <span>Sync</span>
+        </button>
+        <span class="live-dot" title="Chat Temps Réel Actif"></span>
+      </div>
+    </div>
+
+    <div id="aiChatMessages" class="chat-messages flex-1 overflow-y-auto py-4 space-y-3.5 pr-1"></div>
+
+    <div class="pt-3 border-t border-white/10 mt-2">
+      <div id="aiImagePreviewBox" class="hidden mb-2.5 p-2 rounded-2xl bg-slate-900/95 border border-orange-500/40 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img id="aiImagePreviewImg" src="" alt="Aperçu" class="w-12 h-12 rounded-xl object-cover border border-white/15 shrink-0">
+          <div class="min-w-0">
+            <p id="aiImagePreviewName" class="text-xs font-bold text-white truncate">image.jpg</p>
+            <p class="text-[10.5px] text-orange-400 font-semibold">Photo prête à être envoyée</p>
+          </div>
+        </div>
+        <button type="button" onclick="clearAIImage()" class="w-8 h-8 rounded-xl bg-red-500/20 hover:bg-red-500/35 text-red-300 grid place-items-center text-sm font-black shrink-0 transition" title="Retirer l'image">
+          ✕
+        </button>
+      </div>
+
+      <input type="file" id="aiImageInput" accept="image/*" class="hidden" onchange="handleAIImageSelect(event)">
+
+      <div class="relative flex items-center gap-2">
+        <button type="button" onclick="document.getElementById('aiImageInput').click()" class="w-12 h-12 rounded-2xl bg-slate-900/95 hover:bg-slate-800 border border-white/15 hover:border-orange-500/50 text-orange-400 grid place-items-center shrink-0 transition" title="Joindre une photo">
+          <i class="ri-image-add-line text-lg"></i>
+        </button>
+
+        <div class="relative flex-1 flex items-center">
+          <input id="aiUserInput" type="text" class="pro-input pr-12 !pl-4" placeholder="Écrivez à Orange RDC AI ou SSO Admin..." onkeydown="if(event.key==='Enter') sendAIMessage()">
+          <button type="button" onclick="sendAIMessage()" id="aiSendBtn" class="absolute right-2 w-10 h-10 rounded-xl bg-orange-500 hover:bg-orange-600 text-white grid place-items-center transition shadow-lg shadow-orange-500/30">
+            <i class="ri-send-plane-fill text-sm"></i>
+          </button>
+        </div>
+      </div>
+      <p class="text-[10.5px] text-slate-400 text-center mt-2">Temps réel • Maintenez appuyé sur un de vos messages pour le supprimer.</p>
+    </div>
+  </div>
+
+</section>
+
+<section id="adminPage" class="max-w-[560px] mx-auto px-4 pt-5 hidden animate-page">
+
+  <div class="flex justify-between items-center mb-5">
+    <div class="flex items-center gap-3 font-black text-xl tracking-tight">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 grid place-items-center text-white shadow-lg shadow-orange-500/35 text-base">
+        ❖
+      </div>
+      <div>SSO <span class="text-orange-500">ADMIN</span></div>
+    </div>
+    <button onclick="logout()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/35 text-red-300 hover:bg-red-500/25 hover:text-white text-xs font-extrabold transition">
+      <span>⏻</span>
+      <span>Quitter</span>
+    </button>
+  </div>
+
+  <div class="hero-banner p-6 flex flex-col justify-end" style="min-height:170px">
+    <div class="relative z-10">
+      <div class="inline-flex items-center gap-2 bg-black/50 backdrop-blur-md border border-white/25 px-3 py-1 rounded-full text-[10px] font-extrabold tracking-widest text-orange-200">
+        CONTRÔLE SUPRÊME
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-black mt-2 text-white">Administration</h1>
+      <p class="mt-1 text-white/90 text-xs sm:text-sm font-medium">Supervision des agents & Live Chat temps réel</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-3 mt-5">
+    <div class="bg-slate-950/90 p-4 rounded-2xl border border-white/10">
+      <div class="flex items-center justify-between">
+        <small class="text-[10.5px] text-slate-400 font-black tracking-wider">TOTAL AGENTS</small>
+        <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
+      </div>
+      <b class="block text-2xl sm:text-3xl font-black mt-2 text-white" id="totalUsers">0</b>
+    </div>
+
+    <div class="bg-slate-950/90 p-4 rounded-2xl border border-white/10">
+      <div class="flex items-center justify-between">
+        <small class="text-[10.5px] text-slate-400 font-black tracking-wider">COMPTES EN ATTENTE</small>
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+      </div>
+      <b class="block text-2xl sm:text-3xl font-black mt-2 text-amber-400" id="pendingUsers">0</b>
+    </div>
+
+    <div class="bg-slate-950/90 p-4 rounded-2xl border border-white/10">
+      <div class="flex items-center justify-between">
+        <small class="text-[10.5px] text-slate-400 font-black tracking-wider">APPROUVÉS</small>
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+      </div>
+      <b class="block text-2xl sm:text-3xl font-black mt-2 text-emerald-400" id="approvedUsers">0</b>
+    </div>
+
+    <div onclick="switchAdminSection('SUPPORT')" class="cursor-pointer bg-slate-950/90 p-4 rounded-2xl border border-orange-500/35 hover:border-orange-500 transition">
+      <div class="flex items-center justify-between">
+        <small class="text-[10px] text-orange-300 font-black tracking-wider">LIVE CHATS IA</small>
+        <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+      </div>
+      <b class="block text-2xl sm:text-3xl font-black mt-2 text-blue-400" id="totalTickets">0</b>
+    </div>
+  </div>
+
+  <div id="adminNewTicketsAlert" onclick="switchAdminSection('SUPPORT')" class="hidden cursor-pointer mt-4 p-4 rounded-2xl bg-gradient-to-r from-orange-500/20 to-amber-500/15 border border-orange-500/45 flex items-center justify-between gap-3 transition hover:border-orange-400">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-orange-500 text-white grid place-items-center text-lg shrink-0 shadow-lg shadow-orange-500/30">
+        <i class="ri-chat-voice-line"></i>
+      </div>
+      <div>
+        <p id="adminAlertTitle" class="text-xs sm:text-sm font-extrabold text-white">Nouveaux messages non lus dans Live Chat</p>
+        <p class="text-[11px] text-orange-200/85">Cliquez pour ouvrir les conversations et répondre</p>
+      </div>
+    </div>
+    <span class="px-3 py-1.5 rounded-xl bg-orange-500 text-white text-xs font-black shrink-0">Ouvrir →</span>
+  </div>
+
+  <div class="grid grid-cols-2 gap-2.5 mt-5 p-1.5 bg-slate-900/95 border border-white/15 rounded-2xl">
+    <button id="adminMainTabUsers" onclick="switchAdminSection('USERS')" class="py-3 px-3 rounded-xl bg-orange-500 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-lg shadow-orange-500/30 transition">
+      <i class="ri-team-line text-base"></i>
+      <span>Comptes Agents</span>
+    </button>
+    <button id="adminMainTabSupport" onclick="switchAdminSection('SUPPORT')" class="py-3 px-3 rounded-xl bg-transparent text-slate-300 hover:text-white text-xs font-extrabold flex items-center justify-center gap-2 transition">
+      <i class="ri-chat-3-line text-base"></i>
+      <span>Live Chat IA</span>
+      <span id="adminPendingTicketsBadge" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black">0</span>
+    </button>
+  </div>
+
+  <div id="adminUsersSection" class="glass-card p-5 sm:p-6 mt-4">
+    <h2 class="text-lg font-extrabold tracking-tight">Gestion des comptes</h2>
+    <p class="text-slate-400 text-xs sm:text-sm mt-1">Validez, suspendez ou gérez les habilitations des utilisateurs.</p>
+
+    <div class="admin-tabs flex gap-2 my-4 overflow-x-auto pb-1">
+      <button id="tabALL" class="active px-4 py-2.5 rounded-xl bg-orange-500 text-white text-xs font-extrabold whitespace-nowrap shadow-lg shadow-orange-500/35 transition" onclick="filterAdmin('ALL',this)">Tous</button>
+      <button id="tabPENDING" class="px-4 py-2.5 rounded-xl bg-slate-800/90 text-slate-300 border border-white/10 text-xs font-extrabold whitespace-nowrap transition" onclick="filterAdmin('PENDING',this)">En attente</button>
+      <button id="tabAPPROVED" class="px-4 py-2.5 rounded-xl bg-slate-800/90 text-slate-300 border border-white/10 text-xs font-extrabold whitespace-nowrap transition" onclick="filterAdmin('APPROVED',this)">Approuvés</button>
+      <button id="tabSUSPENDED" class="px-4 py-2.5 rounded-xl bg-slate-800/90 text-slate-300 border border-white/10 text-xs font-extrabold whitespace-nowrap transition" onclick="filterAdmin('SUSPENDED',this)">Suspendus</button>
+    </div>
+
+    <div class="relative flex items-center">
+      <span class="absolute left-4 text-slate-400 pointer-events-none text-sm font-bold">⌕</span>
+      <input id="adminSearch" class="pro-input"
+        placeholder="Rechercher par nom ou numéro..."
+        oninput="renderUsers()">
+    </div>
+
+    <div id="usersList" class="mt-2"></div>
+
+    <button onclick="loadAdminUsers(true)" class="mt-5 w-full py-3.5 px-5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-white/15 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+      <span>↻</span>
+      <span>Actualiser la liste</span>
+    </button>
+  </div>
+
+  <!-- LIVE CHAT – CONVERSATIONS DES AGENTS -->
+  <div id="adminSupportSection" class="glass-card p-5 sm:p-6 mt-4 hidden">
+
+    <!-- Vue 1 : Liste des conversations -->
+    <div id="adminConvListView">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-[10px] font-black tracking-wider text-orange-400 mb-1">
+            <span class="live-dot"></span> SUPERVISION TEMPS RÉEL
+          </div>
+          <h2 class="text-base sm:text-lg font-extrabold tracking-tight">LIVE CHAT – CONVERSATIONS DES AGENTS</h2>
+          <p class="text-slate-400 text-xs mt-1">Consultez les échanges Orange RDC AI et intervenez en direct.</p>
+        </div>
+        <button type="button" onclick="loadAdminConversations(true)" class="w-10 h-10 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-orange-400 grid place-items-center text-base shrink-0 transition" title="Actualiser">
+          ↻
+        </button>
+      </div>
+
+      <div class="admin-tabs flex gap-2 my-4 overflow-x-auto pb-1">
+        <button id="ticketTabALL" class="px-4 py-2.5 rounded-xl bg-orange-500 text-white text-xs font-extrabold whitespace-nowrap shadow-lg shadow-orange-500/35 transition" onclick="filterAdminTickets('ALL',this)">Toutes</button>
+        <button id="ticketTabPENDING" class="px-4 py-2.5 rounded-xl bg-slate-800/90 text-slate-300 border border-white/10 text-xs font-extrabold whitespace-nowrap transition" onclick="filterAdminTickets('PENDING',this)">Non lues / Actives</button>
+        <button id="ticketTabDONE" class="px-4 py-2.5 rounded-xl bg-slate-800/90 text-slate-300 border border-white/10 text-xs font-extrabold whitespace-nowrap transition" onclick="filterAdminTickets('DONE',this)">Anciennes / Lues</button>
+      </div>
+
+      <div class="relative flex items-center">
+        <span class="absolute left-4 text-slate-400 pointer-events-none text-sm font-bold">⌕</span>
+        <input id="adminTicketSearch" class="pro-input"
+          placeholder="Rechercher une conversation par nom ou numéro..."
+          oninput="renderAdminConversations()">
+      </div>
+
+      <div id="adminConversationsList" class="mt-3 space-y-2.5"></div>
+    </div>
+
+    <!-- Vue 2 : Fil de conversation détaillé avec un agent -->
+    <div id="adminConvThreadView" class="hidden flex flex-col h-[640px] max-h-[78vh]">
+      <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-white/10">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button type="button" onclick="closeAdminConversation()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-white grid place-items-center text-sm font-black shrink-0 transition">
+            ←
+          </button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <b id="activeConvUserName" class="text-sm sm:text-base font-black text-white truncate">Agent</b>
+              <span class="px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300 border border-blue-500/35 text-[9px] font-black shrink-0">SSO ADMIN</span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] text-orange-400 font-bold mt-0.5">
+              <span id="activeConvUserPhone">+243 —</span>
+              <button type="button" onclick="copyPhone(cleanPhone(document.getElementById('activeConvUserPhone').textContent))" class="text-[10px] underline text-slate-300 hover:text-white">Copier</button>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="loadAdminConversations(true)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-orange-400 text-[11px] font-extrabold transition">
+            ↻ Sync
+          </button>
+          <span class="live-dot"></span>
+        </div>
+      </div>
+
+      <div id="adminThreadMessages" class="chat-messages flex-1 overflow-y-auto py-4 space-y-3.5 pr-1"></div>
+
+      <div class="pt-3 border-t border-white/10 mt-2">
+        <div id="adminThreadImgBox" class="hidden mb-2 p-2 rounded-xl bg-slate-900 border border-blue-500/40 flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2 min-w-0">
+            <img id="adminThreadImgPreview" src="" alt="Aperçu Admin" class="w-11 h-11 rounded-lg object-cover border border-white/15 shrink-0">
+            <span class="text-[11px] text-blue-300 font-bold truncate">Photo prête à envoyer en tant que SSO ADMIN</span>
+          </div>
+          <button type="button" onclick="clearAdminThreadImage()" class="w-7 h-7 rounded-lg bg-red-500/20 text-red-300 grid place-items-center text-xs font-black shrink-0">✕</button>
+        </div>
+
+        <input type="file" id="adminThreadFileInput" accept="image/*" class="hidden" onchange="handleAdminThreadImageSelect(event)">
+
+        <div class="relative flex items-center gap-2">
+          <button type="button" onclick="document.getElementById('adminThreadFileInput').click()" class="w-12 h-12 rounded-2xl bg-slate-900/95 hover:bg-slate-800 border border-white/15 hover:border-blue-500/50 text-blue-400 grid place-items-center shrink-0 transition" title="Joindre une photo">
+            <i class="ri-image-add-line text-lg"></i>
+          </button>
+
+          <div class="relative flex-1 flex items-center">
+            <input id="adminThreadInput" type="text" class="pro-input pr-12 !pl-4" placeholder="Répondre directement en tant que SSO ADMIN..." onkeydown="if(event.key==='Enter') sendAdminDirectMessage()">
+            <button type="button" onclick="sendAdminDirectMessage()" id="adminThreadSendBtn" class="absolute right-2 w-10 h-10 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:opacity-95 text-white grid place-items-center transition shadow-lg shadow-blue-600/30">
+              <i class="ri-send-plane-fill text-sm"></i>
+            </button>
+          </div>
+        </div>
+        <p class="text-[10px] text-blue-300/80 text-center mt-1.5 font-semibold">Votre message s'affichera directement dans l'Assistant IA de l'agent sous l'identité SSO ADMIN.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="mt-5 p-4 rounded-2xl bg-orange-500/10 border border-orange-500/35 flex items-center gap-3 text-xs text-orange-200 font-semibold leading-relaxed">
+    <span class="text-lg text-orange-400">❖</span>
+    <span>Espace sécurisé de niveau entreprise réservé à l'administration SSO Manager.</span>
+  </div>
+</section>
+
+<div id="bottomNav" class="fixed bottom-4 left-0 right-0 px-4 z-20 pointer-events-none hidden">
+  <nav class="max-w-[528px] mx-auto bg-slate-900/95 backdrop-blur-2xl border border-white/15 rounded-3xl flex justify-around items-center p-2 shadow-2xl pointer-events-auto">
+    <button onclick="goHome()" class="flex flex-col items-center gap-1 text-[11px] font-extrabold px-4 py-2 rounded-2xl text-orange-400 bg-orange-500/15 transition">
+      <span class="text-base leading-none">⌂</span>
+      <span>Accueil</span>
+    </button>
+
+    <button onclick="openServices()" class="flex flex-col items-center gap-1 text-[11px] font-extrabold px-4 py-2 rounded-2xl text-slate-400 hover:text-white transition">
+      <span class="text-base leading-none">⊞</span>
+      <span>Services</span>
+    </button>
+
+    <button onclick="openReports()" class="flex flex-col items-center gap-1 text-[11px] font-extrabold px-4 py-2 rounded-2xl text-slate-400 hover:text-white transition">
+      <span class="text-base leading-none">▤</span>
+      <span>Rapports</span>
+    </button>
+
+    <button onclick="openAIPage()" class="relative flex flex-col items-center gap-1 text-[11px] font-extrabold px-4 py-2 rounded-2xl text-slate-400 hover:text-orange-400 transition">
+      <span id="aiUnreadBadgeNav" class="hidden absolute -top-1 right-2 min-w-[19px] h-[19px] px-1 rounded-full bg-emerald-500 text-white border-2 border-slate-900 text-[10px] font-black grid place-items-center shadow-md badge-pulse">0</span>
+      <span class="text-base leading-none"><i class="ri-robot-2-line text-base"></i></span>
+      <span>Orange AI</span>
+    </button>
+
+  </nav>
+</div>
+
+<script>
+const API_USERS = "https://api.sheetbest.com/sheets/a82264f2-fad5-4016-935a-8eba4e670698";
+const API_DOSSIERS = "https://api.sheetbest.com/sheets/5a6ef380-addf-4bb2-8bdd-764897c2604e";
+const API_AI_SUPPORT = "https://api.sheetbest.com/sheets/5a6ef380-addf-4bb2-8bdd-764897c2604e/tabs/Sheet2";
+const ORANGE_AI_API = "https://orange-rdc-ai.aimablebusiness364.workers.dev/api";
+
+const GAS_LIVECHAT_API = "";
+
+const ADMIN_PHONE = "848993303";
+const ADMIN_PASSWORD = "1234";
+const ADMIN_SESSION_SECRET = "SSO_ADMIN_VERIFIED_2026_RDC";
+
+let CURRENT_USER = null;
+let ALL_USERS = [];
+let ALL_CHAT_MESSAGES = [];
+let ADMIN_FILTER = "ALL";
+let CONV_FILTER = "ALL";
+let ACTIVE_CONV_ID = null;
+let statsChart = null;
+let SELECTED_AI_IMAGE_DATA = null;
+let SELECTED_AI_IMAGE_NAME = "";
+let ADMIN_THREAD_IMAGE_DATA = null;
+let AUTO_SYNC_TIMER = null;
+let LAST_RENDERED_CHAT_HASH = "";
+let LAST_RENDERED_ADMIN_THREAD_HASH = "";
+let LONG_PRESS_TIMER = null;
+
+async function askOrangeAI(question, imageBase64 = "", mimeType = "") {
+  const response = await fetch(ORANGE_AI_API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      question: question,
+      imageBase64: imageBase64,
+      mimeType: mimeType
+    })
+  });
+
+  const data = await response.json();
+  if (!response.ok || data.error) {
+    throw new Error(data.error || "Erreur de connexion avec Orange RDC AI.");
+  }
+  return data.answer;
+}
+
+function parseDataUrlParts(dataUrl) {
+  if (!dataUrl || typeof dataUrl !== "string") return { base64: "", mimeType: "" };
+  const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+  if (match) return { mimeType: match[1], base64: match[2] };
+  return { base64: "", mimeType: "" };
+}
+
+function cleanAIAnswerForDisplay(aiAnswer) {
+  return String(aiAnswer || "")
+    .replace(/\[?TRANSFERT_ADMIN\]?:?/gi, "")
+    .trim();
+}
+
+function openImageModal(src, caption){
+  const modal = document.getElementById("imageViewerModal");
+  const img = document.getElementById("imageViewerImg");
+  const cap = document.getElementById("imageViewerCaption");
+  if(!modal || !img) return;
+  img.src = src;
+  if(cap) cap.textContent = caption || "Aperçu de l'image";
+  modal.classList.remove("hidden");
+}
+
+function closeImageModal(){
+  const modal = document.getElementById("imageViewerModal");
+  const img = document.getElementById("imageViewerImg");
+  if(modal) modal.classList.add("hidden");
+  if(img) img.src = "";
+}
+
+function drawOMAgentPortrait() {
+  const canvas = document.getElementById("omAgentCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width;
+  const h = canvas.height;
+
+  const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+  bgGrad.addColorStop(0, "#1e293b");
+  bgGrad.addColorStop(1, "#0f172a");
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w * 0.5, h * 0.35, 6, w * 0.5, h * 0.35, 65);
+  glow.addColorStop(0, "rgba(255, 102, 0, 0.45)");
+  glow.addColorStop(1, "rgba(255, 102, 0, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  const shirtGrad = ctx.createLinearGradient(0, 88, 0, 144);
+  shirtGrad.addColorStop(0, "#ff771c");
+  shirtGrad.addColorStop(1, "#e04f00");
+  ctx.fillStyle = shirtGrad;
+  ctx.beginPath();
+  ctx.moveTo(16, 144);
+  ctx.quadraticCurveTo(22, 98, 52, 94);
+  ctx.lineTo(92, 94);
+  ctx.quadraticCurveTo(122, 98, 128, 144);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = "#111827";
+  ctx.beginPath();
+  ctx.moveTo(52, 94);
+  ctx.lineTo(72, 114);
+  ctx.lineTo(92, 94);
+  ctx.lineTo(84, 90);
+  ctx.lineTo(72, 103);
+  ctx.lineTo(60, 90);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.moveTo(62, 95);
+  ctx.lineTo(72, 111);
+  ctx.lineTo(82, 95);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(88, 113, 22, 15);
+  ctx.fillStyle = "#ff6600";
+  ctx.font = "900 10px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText("OM", 90.5, 124);
+
+  ctx.fillStyle = "#1e293b";
+  ctx.fillRect(36, 97, 5, 47);
+  ctx.fillStyle = "#ff944d";
+  ctx.fillRect(37.5, 97, 2, 47);
+
+  ctx.fillStyle = "#6b3e26";
+  ctx.beginPath();
+  ctx.roundRect(61, 74, 22, 24, 8);
+  ctx.fill();
+
+  ctx.fillStyle = "#5a321d";
+  ctx.beginPath();
+  ctx.ellipse(47, 56, 4.5, 7, 0, 0, Math.PI * 2);
+  ctx.ellipse(97, 56, 4.5, 7, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  const skinGrad = ctx.createRadialGradient(68, 48, 5, 72, 54, 30);
+  skinGrad.addColorStop(0, "#855033");
+  skinGrad.addColorStop(1, "#61361f");
+  ctx.fillStyle = skinGrad;
+  ctx.beginPath();
+  ctx.ellipse(72, 54, 24, 28, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#111827";
+  ctx.beginPath();
+  ctx.arc(72, 42, 24.5, Math.PI * 1.02, Math.PI * 1.98);
+  ctx.lineTo(95, 48);
+  ctx.quadraticCurveTo(92, 34, 72, 34);
+  ctx.quadraticCurveTo(52, 34, 49, 48);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = "#ff6600";
+  ctx.beginPath();
+  ctx.arc(72, 36, 25, Math.PI * 1.15, Math.PI * 1.85);
+  ctx.lineTo(92, 32);
+  ctx.quadraticCurveTo(72, 20, 52, 32);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(67, 25, 10, 6);
+
+  ctx.fillStyle = "#1f1209";
+  ctx.beginPath();
+  ctx.arc(63, 52, 2.7, 0, Math.PI * 2);
+  ctx.arc(81, 52, 2.7, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.arc(63.8, 51.2, 0.9, 0, Math.PI * 2);
+  ctx.arc(81.8, 51.2, 0.9, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 2.4;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.arc(72, 62, 7.5, 0.15 * Math.PI, 0.85 * Math.PI);
+  ctx.stroke();
+
+  ctx.strokeStyle = "#0f172a";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.arc(47, 56, 7, Math.PI * 0.5, Math.PI * 1.5);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(47, 62);
+  ctx.quadraticCurveTo(54, 67, 63, 66);
+  ctx.stroke();
+  ctx.fillStyle = "#ff6600";
+  ctx.beginPath();
+  ctx.arc(46, 56, 3.5, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function wrapLabel(label) {
+  if (typeof label !== "string" || label.length <= 16) return label;
+  const words = label.split(" ");
+  const lines = [];
+  let currentLine = "";
+  for (const word of words) {
+    if ((currentLine + " " + word).trim().length > 16 && currentLine.length > 0) {
+      lines.push(currentLine.trim());
+      currentLine = word;
+    } else {
+      currentLine = (currentLine + " " + word).trim();
+    }
+  }
+  if (currentLine) lines.push(currentLine.trim());
+  return lines;
+}
+
+function notify(message){
+  const el=document.getElementById("notice");
+  const txt=document.getElementById("noticeText");
+  txt.textContent=message;
+  el.classList.add("show");
+
+  clearTimeout(window.noticeTimer);
+  window.noticeTimer=setTimeout(()=>{
+    el.classList.remove("show");
+  },3800);
+}
+
+function togglePassword(inputId,iconId){
+  const input=document.getElementById(inputId);
+  const icon=document.getElementById(iconId);
+
+  if(input.type==="password"){
+    input.type="text";
+    icon.textContent="◎";
+  }else{
+    input.type="password";
+    icon.textContent="◉";
+  }
+}
+
+function evaluatePasswordStrength(pwd){
+  const bar=document.getElementById("pwdStrengthBar");
+  const text=document.getElementById("pwdStrengthText");
+  if(!pwd){
+    bar.style.width="0%";
+    text.textContent="";
+    return;
+  }
+  let score=0;
+  if(pwd.length>=8) score++;
+  if(/[A-Z]/.test(pwd) && /[a-z]/.test(pwd)) score++;
+  if(/\d/.test(pwd)) score++;
+  if(/[^A-Za-z0-9]/.test(pwd)) score++;
+
+  const levels=[
+    {w:"25%",c:"bg-red-500",t:"Faible",tc:"text-red-400"},
+    {w:"50%",c:"bg-amber-500",t:"Moyen",tc:"text-amber-400"},
+    {w:"75%",c:"bg-blue-500",t:"Fort",tc:"text-blue-400"},
+    {w:"100%",c:"bg-emerald-500",t:"Excellent",tc:"text-emerald-400"}
+  ];
+  const lvl=levels[Math.max(0,score-1)];
+  bar.className="h-full transition-all duration-300 rounded-full "+lvl.c;
+  bar.style.width=lvl.w;
+  text.className="text-[11px] font-extrabold "+lvl.tc;
+  text.textContent=lvl.t;
+}
+
+function animateCounter(id, target){
+  const el=document.getElementById(id);
+  if(!el) return;
+  const start=parseInt(el.textContent,10)||0;
+  const duration=500;
+  const startTime=performance.now();
+
+  function step(now){
+    const progress=Math.min((now-startTime)/duration,1);
+    const eased=1-Math.pow(1-progress,3);
+    el.textContent=Math.round(start+(target-start)*eased);
+    if(progress<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+async function api(url,method="GET",data=null){
+  const options={
+    method:method,
+    headers:{
+      "Content-Type":"application/json"
+    }
+  };
+
+  if(data!==null){
+    options.body=JSON.stringify(data);
+  }
+
+  const response=await fetch(url,options);
+
+  if(!response.ok){
+    let message="Erreur de connexion au serveur ("+response.status+")";
+    try{
+      const error=await response.json();
+      message=error.message || error.error || JSON.stringify(error) || message;
+    }catch(e){
+      try{
+        const textErr = await response.text();
+        if(textErr) message = textErr;
+      }catch(err){}
+    }
+    throw new Error(message);
+  }
+
+  if(response.status===204)return [];
+
+  const result=await response.text();
+  return result ? JSON.parse(result) : [];
+}
+
+async function getUsers(){
+  return await api(API_USERS);
+}
+
+async function hashPassword(password){
+  if(!window.crypto || !crypto.subtle){
+    throw new Error("Connexion sécurisée HTTPS nécessaire pour le mot de passe.");
+  }
+
+  const encoded=new TextEncoder().encode(password);
+  const hash=await crypto.subtle.digest("SHA-256",encoded);
+
+  return Array.from(new Uint8Array(hash))
+    .map(b=>b.toString(16).padStart(2,"0"))
+    .join("");
+}
+
+function makeId(prefix="USR"){
+  return crypto.randomUUID ?
+    prefix+"-"+crypto.randomUUID() :
+    prefix+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
+}
+
+function cleanPhone(phone){
+  return String(phone)
+    .replace(/\s+/g,"")
+    .replace(/\D/g,"")
+    .replace(/^243/,"")
+    .replace(/^0/,"")
+    .trim();
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+}
+
+function escapeJS(value){
+  return String(value??"")
+    .replace(/\\/g,"\\\\")
+    .replace(/'/g,"\\'")
+    .replace(/"/g,'\\"')
+    .replace(/\n/g,"\\n")
+    .replace(/\r/g,"");
+}
+
+function formatDate(value){
+  const d=new Date(value);
+  return isNaN(d)?"—":d.toLocaleDateString("fr-FR");
+}
+
+function formatDateTime(value){
+  const d=new Date(value);
+  if(isNaN(d)) return "—";
+  return d.toLocaleDateString("fr-FR")+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+}
+
+function normalizeStatus(value){
+  const status=String(value||"PENDING").trim().toUpperCase();
+  if(status==="APPROVED")return "APPROVED";
+  if(status==="SUSPENDED")return "SUSPENDED";
+  return "PENDING";
+}
+
+function copyPhone(num){
+  const cleaned = cleanPhone(num);
+  if(navigator.clipboard && cleaned){
+    navigator.clipboard.writeText("+243"+cleaned).then(()=>{
+      notify("Numéro +243 "+cleaned+" copié !");
+    }).catch(()=>{});
+  }
+}
+
+function showPage(id){
+  ["authPage","userPage","aiPage","adminPage"].forEach(x=>{
+    const el = document.getElementById(x);
+    if(el) el.classList.add("hidden");
+  });
+
+  const target = document.getElementById(id);
+  if(target) target.classList.remove("hidden");
+
+  const bottomNav = document.getElementById("bottomNav");
+  if(bottomNav) bottomNav.classList.toggle("hidden", id !== "userPage" && id !== "aiPage");
+
+  startAutoSyncLoop();
+}
+
+function startAutoSyncLoop(){
+  clearInterval(AUTO_SYNC_TIMER);
+  AUTO_SYNC_TIMER = setInterval(() => {
+    const userVisible = !document.getElementById("userPage").classList.contains("hidden");
+    const aiVisible = !document.getElementById("aiPage").classList.contains("hidden");
+    const adminVisible = !document.getElementById("adminPage").classList.contains("hidden");
+
+    if(userVisible && CURRENT_USER && CURRENT_USER.role === "USER"){
+      checkUnreadAIReplies();
+    } else if(aiVisible && CURRENT_USER && CURRENT_USER.role === "USER"){
+      loadUserAIChatHistory(false);
+    } else if(adminVisible && CURRENT_USER && CURRENT_USER.role === "ADMIN"){
+      loadAdminConversations(false);
+    }
+  }, 5000);
+}
+
+function showRegister(){
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("registerBox").classList.remove("hidden");
+}
+
+function showLogin(){
+  document.getElementById("registerBox").classList.add("hidden");
+  document.getElementById("loginBox").classList.remove("hidden");
+}
+
+function goHome(){
+  if(CURRENT_USER && CURRENT_USER.role==="USER"){
+    showPage("userPage");
+    checkUnreadAIReplies();
+  }
+}
+
+function openServices(){
+  window.location.href="go:services";
+}
+
+function openReports(){
+  window.location.href="go:rapports";
+}
+
+function openAIPage(){
+  LAST_RENDERED_CHAT_HASH = "";
+  showPage("aiPage");
+  loadUserAIChatHistory(false);
+}
+
+function normalizeChatRecord(raw, rowIndex = -1) {
+  const phone = cleanPhone(raw.Numero || raw.numero || "");
+  const convId = String(raw.conversation_id || (phone ? "CONV-" + phone : "CONV-UNKNOWN")).trim();
+  const msgId = String(raw.message_id || raw.id || ("MSG-" + rowIndex + "-" + (raw.Date || ""))).trim();
+  let sender = String(raw.sender_type || "").trim().toUpperCase();
+
+  if (!sender) {
+    sender = "UTILISATEUR";
+  }
+  if (sender === "USER" || sender === "AGENT") sender = "UTILISATEUR";
+  if (sender === "AI" || sender === "BOT") sender = "ORANGE RDC AI";
+  if (sender === "ADMIN") sender = "SSO ADMIN";
+
+  const text = String(raw.message || raw.Besoin || "").trim();
+  const photo = extractPhotoData(raw);
+  const readStatus = String(raw.read_status || raw.Statut || "UNREAD").trim().toUpperCase();
+
+  return {
+    _rowIndex: rowIndex,
+    conversation_id: convId,
+    message_id: msgId,
+    user_id: String(raw.user_id || "").trim(),
+    Nom: String(raw.Nom || "Agent").trim(),
+    Numero: phone,
+    sender_type: sender,
+    message: text,
+    Photo: photo,
+    Date: raw.Date || new Date().toISOString(),
+    read_status: readStatus,
+    legacyReponse: String(raw.Reponse || "").trim()
+  };
+}
+
+function expandRecordsToMessages(rawList) {
+  const deletedIds = getDeletedMessageIds();
+  const localCache = getLocalChatCache();
+  const map = new Map();
+
+  localCache.forEach(item => {
+    if (item && item.message_id && !deletedIds.has(item.message_id)) {
+      map.set(item.message_id, item);
+    }
+  });
+
+  rawList.forEach((raw, idx) => {
+    const norm = normalizeChatRecord(raw, idx);
+    if (!norm.message_id || deletedIds.has(norm.message_id)) return;
+    if (!norm.message && !norm.Photo && !norm.legacyReponse) return;
+
+    const existing = map.get(norm.message_id) || {};
+    map.set(norm.message_id, {
+      ...existing,
+      ...norm,
+      _rowIndex: idx,
+      Photo: norm.Photo || existing.Photo || "",
+      read_status: (norm.read_status === "READ" || existing.read_status === "READ") ? "READ" : norm.read_status
+    });
+
+    if (norm.legacyReponse && norm.sender_type === "UTILISATEUR") {
+      const legacyReplyId = norm.message_id + "-LEGACY-ADMIN";
+      if (!deletedIds.has(legacyReplyId) && !map.has(legacyReplyId)) {
+        map.set(legacyReplyId, {
+          _rowIndex: idx,
+          conversation_id: norm.conversation_id,
+          message_id: legacyReplyId,
+          user_id: norm.user_id,
+          Nom: norm.Nom,
+          Numero: norm.Numero,
+          sender_type: "SSO ADMIN",
+          message: norm.legacyReponse,
+          Photo: "",
+          Date: norm.Date,
+          read_status: "READ"
+        });
+      }
+    }
+  });
+
+  return Array.from(map.values()).sort((a, b) => {
+    const ta = new Date(a.Date || 0).getTime() || 0;
+    const tb = new Date(b.Date || 0).getTime() || 0;
+    return ta - tb;
+  });
+}
+
+function extractPhotoData(record){
+  if(!record) return "";
+  const raw = record.Photo || record.photo || record.Image || record.image || "";
+  const str = String(raw).trim();
+  if(str.startsWith("data:image")) return str;
+  if(str.startsWith("http://") || str.startsWith("https://")) return str;
+  return "";
+}
+
+function getDeletedMessageIds(){
+  try{
+    return new Set(JSON.parse(localStorage.getItem("sso_deleted_chat_ids") || "[]"));
+  }catch(e){
+    return new Set();
+  }
+}
+
+function markMessageDeletedLocally(msgId){
+  try{
+    const set = getDeletedMessageIds();
+    if(msgId) set.add(String(msgId));
+    localStorage.setItem("sso_deleted_chat_ids", JSON.stringify(Array.from(set).slice(-150)));
+    const list = getLocalChatCache().filter(x => String(x.message_id) !== String(msgId));
+    localStorage.setItem("sso_livechat_cache_v2", JSON.stringify(list));
+  }catch(e){}
+}
+
+function getLocalChatCache(){
+  try{
+    return JSON.parse(localStorage.getItem("sso_livechat_cache_v2") || "[]");
+  }catch(e){
+    return [];
+  }
+}
+
+function saveLocalChatMessage(msgObj){
+  try{
+    const list = getLocalChatCache();
+    const idx = list.findIndex(x => String(x.message_id) === String(msgObj.message_id));
+    if(idx >= 0){
+      list[idx] = { ...list[idx], ...msgObj };
+    } else {
+      list.push(msgObj);
+    }
+    localStorage.setItem("sso_livechat_cache_v2", JSON.stringify(list.slice(-120)));
+  }catch(e){}
+}
+
+async function fetchAllChatMessages(){
+  if (GAS_LIVECHAT_API) {
+    const res = await api(GAS_LIVECHAT_API + "?action=getMessages");
+    const rows = Array.isArray(res) ? res : (res.messages || []);
+    return expandRecordsToMessages(rows);
+  }
+  const rows = await api(API_AI_SUPPORT);
+  return expandRecordsToMessages(rows);
+}
+
+async function persistChatMessage(msgPayload, isAdminAuth = false){
+  if (msgPayload.sender_type === "SSO ADMIN") {
+    if (!isAdminAuth || !CURRENT_USER || CURRENT_USER.role !== "ADMIN") {
+      throw new Error("Sécurité : Seul un administrateur authentifié peut envoyer un message SSO ADMIN.");
+    }
+  } else if (msgPayload.sender_type === "UTILISATEUR") {
+    if (!CURRENT_USER || CURRENT_USER.role !== "USER") {
+      throw new Error("Session utilisateur invalide.");
+    }
+  }
+
+  saveLocalChatMessage(msgPayload);
+
+  if (GAS_LIVECHAT_API) {
+    await api(GAS_LIVECHAT_API, "POST", {
+      action: "sendMessage",
+      admin_token: isAdminAuth ? ADMIN_SESSION_SECRET : "",
+      ...msgPayload
+    });
+    return;
+  }
+
+  const sheetRow = {
+    conversation_id: msgPayload.conversation_id,
+    message_id: msgPayload.message_id,
+    user_id: msgPayload.user_id,
+    Nom: msgPayload.Nom,
+    Numero: msgPayload.Numero,
+    sender_type: msgPayload.sender_type,
+    message: msgPayload.message,
+    Photo: msgPayload.Photo || "",
+    Date: msgPayload.Date,
+    read_status: msgPayload.read_status,
+    id: msgPayload.message_id,
+    Besoin: msgPayload.message,
+    Statut: msgPayload.read_status
+  };
+
+  await api(API_AI_SUPPORT, "POST", sheetRow);
+}
+
+async function markMessagesAsRead(messagesToMark){
+  if (!messagesToMark || !messagesToMark.length) return;
+
+  messagesToMark.forEach(m => {
+    saveLocalChatMessage({ ...m, read_status: "READ" });
+  });
+
+  if (GAS_LIVECHAT_API) {
+    api(GAS_LIVECHAT_API, "POST", {
+      action: "markRead",
+      message_ids: messagesToMark.map(m => m.message_id)
+    }).catch(()=>{});
+    return;
+  }
+
+  for (const m of messagesToMark) {
+    if (m.message_id && !m.message_id.endsWith("-LEGACY-ADMIN")) {
+      api(API_AI_SUPPORT + "?message_id=" + encodeURIComponent(m.message_id), "PATCH", {
+        read_status: "READ",
+        Statut: "READ"
+      }).catch(()=>{});
+    }
+  }
+}
+
+function updateUnreadBadges(count){
+  const mainBadge = document.getElementById("aiUnreadBadgeMain");
+  const navBadge = document.getElementById("aiUnreadBadgeNav");
+  [mainBadge, navBadge].forEach(el => {
+    if(!el) return;
+    if(count > 0){
+      el.textContent = count;
+      el.classList.remove("hidden");
+    } else {
+      el.textContent = "0";
+      el.classList.add("hidden");
+    }
+  });
+}
+
+async function checkUnreadAIReplies(){
+  if(!CURRENT_USER || CURRENT_USER.role !== "USER") return;
+  const userPhoneClean = cleanPhone(CURRENT_USER.numero);
+  const myConvId = "CONV-" + userPhoneClean;
+
+  try{
+    const allMsgs = await fetchAllChatMessages();
+    const myMsgs = allMsgs.filter(m => m.conversation_id === myConvId || cleanPhone(m.Numero) === userPhoneClean);
+    const unreadIncoming = myMsgs.filter(m =>
+      (m.sender_type === "SSO ADMIN" || m.sender_type === "ORANGE RDC AI") &&
+      m.read_status !== "READ"
+    );
+
+    const prevBadge = parseInt(document.getElementById("aiUnreadBadgeMain")?.textContent || "0", 10) || 0;
+    if (unreadIncoming.length > prevBadge && prevBadge >= 0) {
+      const hasAdminMsg = unreadIncoming.some(m => m.sender_type === "SSO ADMIN");
+      if (hasAdminMsg) {
+        notify("Nouveau message de SSO ADMIN dans votre Assistant IA !");
+      }
+    }
+
+    updateUnreadBadges(unreadIncoming.length);
+  }catch(e){}
+}
+
+function startLongPress(event, domId){
+  if(event.target && event.target.tagName === "IMG") return;
+  clearTimeout(LONG_PRESS_TIMER);
+  const bubbleEl = document.getElementById("bubble_" + domId);
+  if(bubbleEl) bubbleEl.classList.add("pressing");
+
+  LONG_PRESS_TIMER = setTimeout(() => {
+    if(bubbleEl) bubbleEl.classList.remove("pressing");
+    document.querySelectorAll(".delete-msg-action").forEach(btn => btn.classList.add("hidden"));
+    const delBtn = document.getElementById("delAction_" + domId);
+    if(delBtn){
+      delBtn.classList.remove("hidden");
+      if(navigator.vibrate) navigator.vibrate(40);
+    }
+  }, 550);
+}
+
+function cancelLongPress(domId){
+  clearTimeout(LONG_PRESS_TIMER);
+  const bubbleEl = document.getElementById("bubble_" + domId);
+  if(bubbleEl) bubbleEl.classList.remove("pressing");
+}
+
+function hideDeleteAction(domId){
+  const delBtn = document.getElementById("delAction_" + domId);
+  if(delBtn) delBtn.classList.add("hidden");
+}
+
+async function deleteUserChatMessage(messageId, rowIndex){
+  if(!messageId && rowIndex < 0) return;
+
+  markMessageDeletedLocally(messageId);
+  LAST_RENDERED_CHAT_HASH = "";
+  await loadUserAIChatHistory(false);
+  notify("Message supprimé.");
+
+  try{
+    let deletedRemote = false;
+    if(messageId){
+      try{
+        await api(API_AI_SUPPORT + "?message_id=" + encodeURIComponent(messageId), "DELETE");
+        deletedRemote = true;
+      }catch(e){}
+    }
+    if(!deletedRemote && rowIndex >= 0){
+      await api(API_AI_SUPPORT + "/" + rowIndex, "DELETE");
+    }
+  }catch(e){}
+}
+
+function renderMessageBubbleHTML(msg, index, viewerRole = "USER") {
+  const domId = "msg_" + index + "_" + String(msg.message_id || index).replace(/[^a-zA-Z0-9]/g, "");
+  const safeId = escapeJS(msg.message_id || "");
+  const rowIdx = Number.isInteger(msg._rowIndex) ? msg._rowIndex : -1;
+  const sender = msg.sender_type;
+
+  const photoSrc = extractPhotoData(msg);
+  const imgHTML = photoSrc
+    ? `<img src="${photoSrc}" onclick="openImageModal(this.src, 'Pièce jointe')" alt="Photo jointe" class="cursor-pointer rounded-xl max-h-52 w-full object-cover border border-white/15 ${msg.message ? "mb-2" : ""}">`
+    : "";
+  const textHTML = msg.message ? `<div class="whitespace-pre-line">${escapeHTML(msg.message)}</div>` : "";
+  const timeHTML = `<div class="text-[10px] opacity-75 mt-1.5 font-semibold">${escapeHTML(formatDateTime(msg.Date))}</div>`;
+
+  if (sender === "UTILISATEUR") {
+    if (viewerRole === "USER") {
+      return `
+        <div class="flex flex-col items-end">
+          <div class="flex items-start justify-end gap-2.5 w-full">
+            <div id="bubble_${domId}"
+              ontouchstart="startLongPress(event, '${domId}')"
+              ontouchend="cancelLongPress('${domId}')"
+              ontouchmove="cancelLongPress('${domId}')"
+              onmousedown="startLongPress(event, '${domId}')"
+              onmouseup="cancelLongPress('${domId}')"
+              onmouseleave="cancelLongPress('${domId}')"
+              oncontextmenu="event.preventDefault(); startLongPress(event, '${domId}')"
+              class="user-msg-bubble bg-orange-500/20 border border-orange-500/40 p-3.5 rounded-2xl rounded-tr-sm text-xs sm:text-sm text-white leading-relaxed max-w-[85%] cursor-pointer">
+              <div class="text-[10px] font-black tracking-wider text-orange-300 mb-1">UTILISATEUR • VOUS</div>
+              ${imgHTML}
+              ${textHTML}
+              ${timeHTML}
+            </div>
+            <div class="w-8 h-8 rounded-xl bg-slate-800 text-orange-400 grid place-items-center font-black text-xs shrink-0 border border-white/15">Vous</div>
+          </div>
+          <div id="delAction_${domId}" class="delete-msg-action hidden mt-1.5 mr-10 flex items-center gap-1.5">
+            <button type="button" onclick="deleteUserChatMessage('${safeId}', ${rowIdx})" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-[11px] font-extrabold flex items-center gap-1 shadow-lg shadow-red-600/30 transition">
+              <i class="ri-delete-bin-6-line"></i>
+              <span>Supprimer</span>
+            </button>
+            <button type="button" onclick="hideDeleteAction('${domId}')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-[11px] font-bold border border-white/10">
+              Annuler
+            </button>
+          </div>
+        </div>
+      `;
+    } else {
+      return `
+        <div class="flex items-start gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-slate-800 text-orange-400 grid place-items-center font-black text-[10px] shrink-0 border border-white/15">AGT</div>
+          <div class="bg-slate-900/95 border border-white/15 p-3.5 rounded-2xl rounded-tl-sm text-xs sm:text-sm text-white leading-relaxed max-w-[85%]">
+            <div class="text-[10px] font-black tracking-wider text-orange-400 mb-1">UTILISATEUR • ${escapeHTML(msg.Nom || "Agent")}</div>
+            ${imgHTML}
+            ${textHTML}
+            ${timeHTML}
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  if (sender === "SSO ADMIN") {
+    const isRight = viewerRole === "ADMIN";
+    return `
+      <div class="flex items-start ${isRight ? "justify-end" : ""} gap-2.5">
+        ${!isRight ? `<div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white grid place-items-center font-black text-[10px] shrink-0 shadow-md border border-blue-400/40">ADM</div>` : ""}
+        <div class="bg-gradient-to-br from-blue-950/95 to-indigo-950/95 border-2 border-blue-500/60 p-3.5 rounded-2xl ${isRight ? "rounded-tr-sm" : "rounded-tl-sm"} text-xs sm:text-sm text-blue-50 leading-relaxed max-w-[85%] shadow-lg shadow-blue-950/50">
+          <div class="flex items-center gap-1.5 mb-1.5 pb-1.5 border-b border-blue-400/20">
+            <span class="px-1.5 py-0.5 rounded bg-blue-500 text-white text-[9px] font-black tracking-wider">SSO ADMIN</span>
+            <span class="text-[10.5px] font-extrabold text-blue-200">Administrateur officiel SSO Manager</span>
+          </div>
+          ${imgHTML}
+          ${textHTML}
+          ${timeHTML}
+        </div>
+        ${isRight ? `<div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white grid place-items-center font-black text-[10px] shrink-0 shadow-md border border-blue-400/40">ADM</div>` : ""}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="flex items-start gap-2.5">
+      <div class="w-8 h-8 rounded-xl bg-orange-500 text-white grid place-items-center font-black text-[10px] shrink-0 shadow-md">OR</div>
+      <div class="bg-slate-900/95 border border-orange-500/35 p-3.5 rounded-2xl rounded-tl-sm text-xs sm:text-sm text-slate-200 leading-relaxed max-w-[85%]">
+        <div class="flex items-center gap-1.5 text-[10px] font-black tracking-wider text-orange-400 mb-1">
+          <i class="ri-robot-2-line text-xs"></i>
+          <span>ORANGE RDC AI • ASSISTANT AUTOMATIQUE</span>
+        </div>
+        ${imgHTML}
+        ${textHTML}
+        ${timeHTML}
+      </div>
+    </div>
+  `;
+}
+
+async function loadUserAIChatHistory(showFeedback=false){
+  const msgContainer = document.getElementById("aiChatMessages");
+  if(!msgContainer || !CURRENT_USER) return;
+
+  const userName = CURRENT_USER.nom || CURRENT_USER.name || "Agent";
+  const userPhoneClean = cleanPhone(CURRENT_USER.numero);
+  const myConvId = "CONV-" + userPhoneClean;
+
+  let baseHTML = `
+    <div class="flex items-start gap-2.5">
+      <div class="w-8 h-8 rounded-xl bg-orange-500 text-white grid place-items-center font-black text-[10px] shrink-0 shadow-md">OR</div>
+      <div class="bg-slate-900/90 border border-white/10 p-3.5 rounded-2xl rounded-tl-sm text-xs sm:text-sm text-slate-200 leading-relaxed max-w-[85%]">
+        <div class="text-[10px] font-black tracking-wider text-orange-400 mb-1">ORANGE RDC AI</div>
+        Bonjour <span class="font-extrabold text-orange-400">${escapeHTML(userName)}</span> ! Posez votre question ou joignez une capture d'écran ci-dessous. L'IA vous répond immédiatement et l'équipe <b>SSO ADMIN</b> peut également intervenir en direct dans cette même conversation.
+      </div>
+    </div>
+  `;
+
+  try {
+    const allMsgs = await fetchAllChatMessages();
+    const myMsgs = allMsgs.filter(m => m.conversation_id === myConvId || cleanPhone(m.Numero) === userPhoneClean);
+
+    const unreadIncoming = myMsgs.filter(m =>
+      (m.sender_type === "SSO ADMIN" || m.sender_type === "ORANGE RDC AI") &&
+      m.read_status !== "READ"
+    );
+
+    if (unreadIncoming.length > 0) {
+      await markMessagesAsRead(unreadIncoming);
+      updateUnreadBadges(0);
+    }
+
+    const currentHash = JSON.stringify(myMsgs.map(m => [m.message_id, m.sender_type, m.message, Boolean(m.Photo)]));
+    if(!showFeedback && currentHash === LAST_RENDERED_CHAT_HASH && msgContainer.innerHTML.trim() !== ""){
+      return;
+    }
+    LAST_RENDERED_CHAT_HASH = currentHash;
+
+    myMsgs.forEach((m, index) => {
+      baseHTML += renderMessageBubbleHTML(m, index, "USER");
+    });
+
+    msgContainer.innerHTML = baseHTML;
+    msgContainer.scrollTop = msgContainer.scrollHeight;
+    if(showFeedback) notify("Conversation synchronisée en temps réel.");
+  } catch(e) {
+    if(msgContainer.innerHTML.trim() === ""){
+      msgContainer.innerHTML = baseHTML;
+    }
+  }
+}
+
+function compressImageFile(file, maxDim, startQuality, maxLength, callback){
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const img = new Image();
+    img.onload = function(){
+      const canvas = document.createElement("canvas");
+      let w = img.width;
+      let h = img.height;
+
+      if(w > maxDim || h > maxDim){
+        if(w > h){
+          h = Math.round((h * maxDim) / w);
+          w = maxDim;
+        }else{
+          w = Math.round((w * maxDim) / h);
+          h = maxDim;
+        }
+      }
+
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+
+      let quality = startQuality;
+      let dataUrl = canvas.toDataURL("image/jpeg", quality);
+
+      while(dataUrl.length > maxLength && quality > 0.2){
+        quality -= 0.1;
+        dataUrl = canvas.toDataURL("image/jpeg", quality);
+      }
+
+      if(dataUrl.length > maxLength){
+        const scale = 0.7;
+        canvas.width = Math.round(w * scale);
+        canvas.height = Math.round(h * scale);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        dataUrl = canvas.toDataURL("image/jpeg", 0.4);
+      }
+
+      callback(dataUrl);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleAIImageSelect(event){
+  const file = event.target.files[0];
+  if(!file) return;
+
+  if(!file.type.startsWith("image/")){
+    notify("Veuillez sélectionner un fichier image valide.");
+    return;
+  }
+
+  compressImageFile(file, 360, 0.6, 28000, function(dataUrl){
+    SELECTED_AI_IMAGE_DATA = dataUrl;
+    SELECTED_AI_IMAGE_NAME = file.name || "capture.jpg";
+
+    document.getElementById("aiImagePreviewImg").src = SELECTED_AI_IMAGE_DATA;
+    document.getElementById("aiImagePreviewName").textContent = SELECTED_AI_IMAGE_NAME;
+    document.getElementById("aiImagePreviewBox").classList.remove("hidden");
+  });
+}
+
+function clearAIImage(){
+  SELECTED_AI_IMAGE_DATA = null;
+  SELECTED_AI_IMAGE_NAME = "";
+  const input = document.getElementById("aiImageInput");
+  if(input) input.value = "";
+  const previewBox = document.getElementById("aiImagePreviewBox");
+  if(previewBox) previewBox.classList.add("hidden");
+}
+
+async function sendAIMessage(){
+  if(!CURRENT_USER || CURRENT_USER.role !== "USER") return;
+
+  const input = document.getElementById("aiUserInput");
+  const sendBtn = document.getElementById("aiSendBtn");
+  const text = input.value.trim();
+  const imageData = SELECTED_AI_IMAGE_DATA;
+
+  if(!text && !imageData) return;
+
+  const msgContainer = document.getElementById("aiChatMessages");
+  const userName = CURRENT_USER.nom || CURRENT_USER.name || "Agent";
+  const userPhoneClean = cleanPhone(CURRENT_USER.numero);
+  const convId = "CONV-" + userPhoneClean;
+  const userMsgId = makeId("MSG");
+  const nowIso = new Date().toISOString();
+
+  const userMsgObj = {
+    conversation_id: convId,
+    message_id: userMsgId,
+    user_id: String(CURRENT_USER.id || ""),
+    Nom: userName,
+    Numero: userPhoneClean,
+    sender_type: "UTILISATEUR",
+    message: text || "[Photo jointe]",
+    Photo: imageData || "",
+    Date: nowIso,
+    read_status: "UNREAD"
+  };
+
+  msgContainer.innerHTML += renderMessageBubbleHTML(userMsgObj, Date.now(), "USER");
+
+  const typingBubbleId = "typingBubble_" + Date.now();
+  msgContainer.innerHTML += `
+    <div id="${typingBubbleId}" class="flex items-start gap-2.5">
+      <div class="w-8 h-8 rounded-xl bg-orange-500 text-white grid place-items-center font-black text-[10px] shrink-0 shadow-md">OR</div>
+      <div class="bg-slate-900/90 border border-white/10 px-4 py-3 rounded-2xl rounded-tl-sm text-xs text-slate-300 flex items-center gap-2">
+        <span class="font-bold text-orange-400">Orange RDC AI rédige</span>
+        <span class="flex items-center gap-1 ml-1">
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+        </span>
+      </div>
+    </div>
+  `;
+
+  input.value = "";
+  clearAIImage();
+  msgContainer.scrollTop = msgContainer.scrollHeight;
+  if(sendBtn) sendBtn.disabled = true;
+
+  try {
+    await persistChatMessage(userMsgObj, false);
+  } catch (err) {
+    notify("Erreur d'enregistrement : " + err.message);
+  }
+
+  const parsedImg = parseDataUrlParts(imageData);
+  const promptForWorker = text || "Analyse cette image envoyée par l'agent Orange Money RDC.";
+
+  let aiAnswerText = "";
+  try {
+    const rawAI = await askOrangeAI(promptForWorker, parsedImg.base64, parsedImg.mimeType);
+    aiAnswerText = cleanAIAnswerForDisplay(rawAI);
+  } catch (aiErr) {
+    aiAnswerText = `Bonjour ${userName}. Votre message a bien été enregistré dans notre système. Un administrateur SSO ADMIN peut également vous répondre directement ici.`;
+  }
+
+  const typingEl = document.getElementById(typingBubbleId);
+  if(typingEl) typingEl.remove();
+
+  const aiMsgObj = {
+    conversation_id: convId,
+    message_id: makeId("AI"),
+    user_id: String(CURRENT_USER.id || ""),
+    Nom: userName,
+    Numero: userPhoneClean,
+    sender_type: "ORANGE RDC AI",
+    message: aiAnswerText,
+    Photo: "",
+    Date: new Date().toISOString(),
+    read_status: "READ"
+  };
+
+  try {
+    await persistChatMessage(aiMsgObj, false);
+  } catch (e) {}
+
+  LAST_RENDERED_CHAT_HASH = "";
+  msgContainer.innerHTML += renderMessageBubbleHTML(aiMsgObj, Date.now() + 1, "USER");
+  msgContainer.scrollTop = msgContainer.scrollHeight;
+  if(sendBtn) sendBtn.disabled = false;
+}
+
+async function register(){
+  const nom=document.getElementById("regName").value.trim();
+  const numero=cleanPhone(document.getElementById("regPhone").value);
+  const password=document.getElementById("regPassword").value;
+  const confirm=document.getElementById("regConfirm").value;
+
+  if(!nom || !numero || !password || !confirm){
+    notify("Veuillez remplir tous les champs.");
+    return;
+  }
+
+  if(numero.length<9){
+    notify("Numéro de téléphone invalide.");
+    return;
+  }
+
+  if(password.length<8){
+    notify("Le mot de passe doit contenir 8 caractères minimum.");
+    return;
+  }
+
+  if(password!==confirm){
+    notify("Les mots de passe ne correspondent pas.");
+    return;
+  }
+
+  if(numero===ADMIN_PHONE){
+    notify("Ce numéro est réservé à l'administration.");
+    return;
+  }
+
+  const btn=document.getElementById("registerBtn");
+  const origHTML=btn.innerHTML;
+  btn.disabled=true;
+  btn.textContent="Création en cours...";
+
+  try{
+    const users=await getUsers();
+    const exists=users.some(u=>cleanPhone(u.numero)===numero);
+
+    if(exists){
+      throw new Error("Ce numéro possède déjà un compte.");
+    }
+
+    const now=new Date().toISOString();
+    const id=makeId("USR");
+    const passwordHash=await hashPassword(password);
+
+    const newUser={
+      id:id,
+      nom:nom,
+      numero:numero,
+      role:"USER",
+      date_creation:now,
+      derniere_connexion:now,
+      mot_de_passe:passwordHash,
+      status:"APPROVED"
+    };
+
+    await api(API_USERS,"POST",newUser);
+
+    CURRENT_USER=newUser;
+    sessionStorage.setItem("portal_user_id",id);
+    sessionStorage.setItem("portal_role","USER");
+
+    notify("Compte créé avec succès ! Bienvenue.");
+    openAccount();
+
+  }catch(error){
+    notify(error.message || "Erreur lors de l'inscription.");
+  }finally{
+    btn.disabled=false;
+    btn.innerHTML=origHTML;
+  }
+}
+
+async function login(){
+  const numero=cleanPhone(document.getElementById("loginPhone").value);
+  const password=document.getElementById("loginPassword").value;
+
+  if(!numero || !password){
+    notify("Entrez votre numéro et votre mot de passe.");
+    return;
+  }
+
+  const btn=document.getElementById("loginBtn");
+  const origHTML=btn.innerHTML;
+  btn.disabled=true;
+  btn.textContent="Connexion en cours...";
+
+  try{
+    if(numero===ADMIN_PHONE && password===ADMIN_PASSWORD){
+      CURRENT_USER={
+        id:"ADMIN-001",
+        nom:"Administrateur principal",
+        numero:ADMIN_PHONE,
+        role:"ADMIN",
+        status:"APPROVED"
+      };
+
+      sessionStorage.setItem("portal_user_id","ADMIN-001");
+      sessionStorage.setItem("portal_role","ADMIN");
+      sessionStorage.setItem("portal_admin_token",ADMIN_SESSION_SECRET);
+
+      notify("Bienvenue Administrateur.");
+      openAccount();
+      return;
+    }
+
+    const users=await getUsers();
+    const hash=await hashPassword(password);
+
+    const user=users.find(u=>
+      cleanPhone(u.numero)===numero &&
+      String(u.mot_de_passe)===hash
+    );
+
+    if(!user){
+      throw new Error("Numéro ou mot de passe incorrect.");
+    }
+
+    if(normalizeStatus(user.status)==="SUSPENDED"){
+      throw new Error("Votre compte est suspendu. Contactez l'administration.");
+    }
+
+    if(normalizeStatus(user.status)!=="APPROVED"){
+      throw new Error("Votre compte n'est pas actif.");
+    }
+
+    CURRENT_USER=user;
+    sessionStorage.setItem("portal_user_id",user.id);
+    sessionStorage.setItem("portal_role","USER");
+
+    api(
+      API_USERS+"/id/"+encodeURIComponent(user.id),
+      "PATCH",
+      {derniere_connexion:new Date().toISOString()}
+    ).catch(()=>{});
+
+    notify("Connexion réussie.");
+    openAccount();
+
+  }catch(error){
+    notify(error.message || "Erreur de connexion.");
+  }finally{
+    btn.disabled=false;
+    btn.innerHTML=origHTML;
+  }
+}
+
+function openAccount(){
+  if(!CURRENT_USER)return;
+
+  if(CURRENT_USER.role==="ADMIN"){
+    showPage("adminPage");
+    loadAdminUsers(false);
+    loadAdminConversations(false);
+  }else{
+    showPage("userPage");
+    drawOMAgentPortrait();
+    document.getElementById("userName").textContent=
+      CURRENT_USER.nom || CURRENT_USER.name || "Utilisateur";
+    document.getElementById("userPhone").textContent=
+      CURRENT_USER.numero || "";
+    loadStats(false);
+    checkUnreadAIReplies();
+  }
+}
+
+async function restoreSession(){
+  const id=sessionStorage.getItem("portal_user_id");
+  const role=sessionStorage.getItem("portal_role");
+
+  if(!id){
+    return showPage("authPage");
+  }
+
+  if(role==="ADMIN" && id==="ADMIN-001" && sessionStorage.getItem("portal_admin_token")===ADMIN_SESSION_SECRET){
+    CURRENT_USER={
+      id:"ADMIN-001",
+      nom:"Administrateur principal",
+      numero:ADMIN_PHONE,
+      role:"ADMIN",
+      status:"APPROVED"
+    };
+    return openAccount();
+  }
+
+  try{
+    const users=await getUsers();
+    const user=users.find(u=>String(u.id)===String(id));
+
+    if(!user){
+      throw new Error("Compte introuvable.");
+    }
+
+    if(normalizeStatus(user.status)!=="APPROVED"){
+      throw new Error("Votre compte n'est plus actif.");
+    }
+
+    CURRENT_USER=user;
+    openAccount();
+
+  }catch(error){
+    logout(false);
+    notify("Veuillez vous reconnecter.");
+  }
+}
+
+function logout(showMessage=true){
+  CURRENT_USER=null;
+  ACTIVE_CONV_ID=null;
+  clearInterval(AUTO_SYNC_TIMER);
+  sessionStorage.removeItem("portal_user_id");
+  sessionStorage.removeItem("portal_role");
+  sessionStorage.removeItem("portal_admin_token");
+
+  showPage("authPage");
+  showLogin();
+
+  if(showMessage){
+    notify("Déconnexion réussie.");
+  }
+}
+
+function switchAdminSection(section){
+  const usersSec = document.getElementById("adminUsersSection");
+  const supportSec = document.getElementById("adminSupportSection");
+  const btnUsers = document.getElementById("adminMainTabUsers");
+  const btnSupport = document.getElementById("adminMainTabSupport");
+
+  if(section === "SUPPORT"){
+    usersSec.classList.add("hidden");
+    supportSec.classList.remove("hidden");
+    btnSupport.className = "py-3 px-3 rounded-xl bg-orange-500 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-lg shadow-orange-500/30 transition";
+    btnUsers.className = "py-3 px-3 rounded-xl bg-transparent text-slate-300 hover:text-white text-xs font-extrabold flex items-center justify-center gap-2 transition";
+    loadAdminConversations(false);
+  } else {
+    supportSec.classList.add("hidden");
+    usersSec.classList.remove("hidden");
+    btnUsers.className = "py-3 px-3 rounded-xl bg-orange-500 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-lg shadow-orange-500/30 transition";
+    btnSupport.className = "py-3 px-3 rounded-xl bg-transparent text-slate-300 hover:text-white text-xs font-extrabold flex items-center justify-center gap-2 transition";
+  }
+}
+
+async function loadAdminUsers(showFeedback=false){
+  const list=document.getElementById("usersList");
+  if(!ALL_USERS.length){
+    list.innerHTML='<div class="text-center text-slate-400 py-8 text-xs font-bold animate-pulse">Chargement des agents...</div>';
+  }
+  try{
+    const users=await getUsers();
+    ALL_USERS=users.filter(u=>
+      String(u.role||"USER").toUpperCase()==="USER"
+    );
+
+    updateAdminCounters();
+    renderUsers();
+    if(showFeedback) notify("Liste des comptes actualisée.");
+
+  }catch(error){
+    notify("Impossible de charger les utilisateurs : "+error.message);
+  }
+}
+
+function updateAdminCounters(){
+  const total=ALL_USERS.length;
+  const pending=ALL_USERS.filter(u=>normalizeStatus(u.status)==="PENDING").length;
+  const approved=ALL_USERS.filter(u=>normalizeStatus(u.status)==="APPROVED").length;
+
+  animateCounter("totalUsers",total);
+  animateCounter("pendingUsers",pending);
+  animateCounter("approvedUsers",approved);
+
+  document.getElementById("tabALL").textContent="Tous ("+total+")";
+  document.getElementById("tabPENDING").textContent="En attente ("+pending+")";
+  document.getElementById("tabAPPROVED").textContent="Approuvés ("+approved+")";
+  document.getElementById("tabSUSPENDED").textContent="Suspendus ("+ALL_USERS.filter(u=>normalizeStatus(u.status)==="SUSPENDED").length+")";
+}
+
+function filterAdmin(status,button){
+  ADMIN_FILTER=status;
+  document.querySelectorAll("#adminUsersSection .admin-tabs button").forEach(b=>{
+    b.className="px-4 py-2.5 rounded-xl bg-slate-800/90 text-slate-300 border border-white/10 text-xs font-extrabold whitespace-nowrap transition";
+  });
+  button.className="active px-4 py-2.5 rounded-xl bg-orange-500 text-white text-xs font-extrabold whitespace-nowrap shadow-lg shadow-orange-500/35 transition";
+  renderUsers();
+}
+
+function renderUsers(){
+  const list=document.getElementById("usersList");
+  const search=document.getElementById("adminSearch").value.toLowerCase().trim();
+
+  const users=ALL_USERS.filter(u=>{
+    const status=normalizeStatus(u.status);
+    return(
+      (ADMIN_FILTER==="ALL" || status===ADMIN_FILTER) &&
+      (
+        String(u.nom||"").toLowerCase().includes(search) ||
+        String(u.numero||"").toLowerCase().includes(search)
+      )
+    );
+  });
+
+  if(!users.length){
+    list.innerHTML='<div class="text-center text-slate-400 py-8 text-sm font-semibold">Aucun utilisateur trouvé.</div>';
+    return;
+  }
+
+  list.innerHTML=users.map(u=>{
+    const status=normalizeStatus(u.status);
+    const badgeStyle=
+      status==="APPROVED"?"bg-emerald-500/15 text-emerald-300 border-emerald-500/35":
+      status==="PENDING"?"bg-amber-500/15 text-amber-300 border-amber-500/35":
+      "bg-red-500/15 text-red-300 border-red-500/35";
+    const statusText=
+      status==="APPROVED"?"APPROUVÉ":
+      status==="PENDING"?"EN ATTENTE":"SUSPENDU";
+
+    const id=escapeJS(u.id);
+    const rawNum=escapeJS(u.numero);
+
+    return `
+      <div class="p-4 sm:p-5 bg-slate-950/90 border border-white/10 hover:border-white/25 rounded-2xl mt-3.5 transition">
+        <div class="flex justify-between gap-2 items-center">
+          <b class="text-sm sm:text-base font-extrabold text-white">${escapeHTML(u.nom)}</b>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-black tracking-wider border ${badgeStyle}">${statusText}</span>
+        </div>
+
+        <div class="flex items-center justify-between mt-2">
+          <p class="text-xs sm:text-sm font-bold text-slate-200">
+            +243 ${escapeHTML(u.numero)}
+          </p>
+          <button onclick="copyPhone('${rawNum}')" class="text-[11px] font-bold text-orange-400 hover:text-orange-300 bg-orange-500/10 px-2.5 py-1 rounded-lg transition">
+            Copier
+          </button>
+        </div>
+
+        <div class="flex gap-4 flex-wrap mt-2.5 text-[11px] text-slate-400 font-medium">
+          <span>Inscrit : ${escapeHTML(formatDate(u.date_creation))}</span>
+          <span>Connexion : ${escapeHTML(formatDate(u.derniere_connexion))}</span>
+        </div>
+
+        <div class="flex gap-2 flex-wrap mt-4">
+          ${status!=="APPROVED"?
+          `<button class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-md shadow-emerald-600/25 transition" onclick="changeStatus('${id}','APPROVED')">
+            Activer
+          </button>`:""}
+
+          ${status!=="SUSPENDED"?
+          `<button class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-extrabold shadow-md shadow-amber-600/25 transition" onclick="changeStatus('${id}','SUSPENDED')">
+            Suspendre
+          </button>`:""}
+
+          ${status!=="PENDING"?
+          `<button class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold shadow-md shadow-blue-600/25 transition" onclick="changeStatus('${id}','PENDING')">
+            En attente
+          </button>`:""}
+
+          <button class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold shadow-md shadow-red-600/25 transition" onclick="deleteUser('${id}')">
+            Supprimer
+          </button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function groupMessagesByConversation(messages) {
+  const convMap = new Map();
+
+  messages.forEach(msg => {
+    const convId = msg.conversation_id;
+    if (!convId || convId === "CONV-UNKNOWN") return;
+
+    if (!convMap.has(convId)) {
+      convMap.set(convId, {
+        conversation_id: convId,
+        user_id: msg.user_id || "",
+        Nom: msg.Nom || "Agent",
+        Numero: msg.Numero || "",
+        messages: [],
+        unreadCount: 0,
+        lastMessage: msg,
+        lastTimestamp: new Date(msg.Date || 0).getTime() || 0
+      });
+    }
+
+    const conv = convMap.get(convId);
+    if (msg.Nom && msg.Nom !== "Agent" && msg.sender_type === "UTILISATEUR") {
+      conv.Nom = msg.Nom;
+    }
+    if (msg.Numero && !conv.Numero) {
+      conv.Numero = msg.Numero;
+    }
+    if (msg.user_id && !conv.user_id) {
+      conv.user_id = msg.user_id;
+    }
+
+    conv.messages.push(msg);
+
+    if (msg.sender_type === "UTILISATEUR" && msg.read_status !== "READ") {
+      conv.unreadCount++;
+    }
+
+    const ts = new Date(msg.Date || 0).getTime() || 0;
+    if (ts >= conv.lastTimestamp) {
+      conv.lastTimestamp = ts;
+      conv.lastMessage = msg;
+    }
+  });
+
+  return Array.from(convMap.values()).sort((a, b) => b.lastTimestamp - a.lastTimestamp);
+}
+
+async function loadAdminConversations(showFeedback=false) {
+  if (!CURRENT_USER || CURRENT_USER.role !== "ADMIN") return;
+
+  try {
+    ALL_CHAT_MESSAGES = await fetchAllChatMessages();
+    const conversations = groupMessagesByConversation(ALL_CHAT_MESSAGES);
+
+    const totalConvs = conversations.length;
+    const totalUnreadMsgs = conversations.reduce((sum, c) => sum + c.unreadCount, 0);
+    const activeConvs = conversations.filter(c => c.unreadCount > 0).length;
+    const oldConvs = totalConvs - activeConvs;
+
+    animateCounter("totalTickets", totalConvs);
+    const badgeEl = document.getElementById("adminPendingTicketsBadge");
+    if (badgeEl) badgeEl.textContent = totalUnreadMsgs;
+
+    const alertBox = document.getElementById("adminNewTicketsAlert");
+    const alertTitle = document.getElementById("adminAlertTitle");
+    if (alertBox && alertTitle) {
+      if (totalUnreadMsgs > 0) {
+        alertTitle.textContent = totalUnreadMsgs + (totalUnreadMsgs > 1 ? " nouveaux messages agents non lus" : " nouveau message agent non lu");
+        alertBox.classList.remove("hidden");
+      } else {
+        alertBox.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("ticketTabALL").textContent = "Toutes (" + totalConvs + ")";
+    document.getElementById("ticketTabPENDING").textContent = "Non lues (" + activeConvs + ")";
+    document.getElementById("ticketTabDONE").textContent = "Lues (" + oldConvs + ")";
+
+    if (ACTIVE_CONV_ID) {
+      renderAdminActiveThread();
+    } else {
+      renderAdminConversations();
+    }
+
+    if (showFeedback) notify("Conversations Live Chat actualisées.");
+  } catch (error) {
+    notify("Erreur chargement Live Chat : " + error.message);
+  }
+}
+
+function filterAdminTickets(filter, button) {
+  CONV_FILTER = filter;
+  document.querySelectorAll("#adminSupportSection .admin-tabs button").forEach(b => {
+    b.className = "px-4 py-2.5 rounded-xl bg-slate-800/90 text-slate-300 border border-white/10 text-xs font-extrabold whitespace-nowrap transition";
+  });
+  button.className = "px-4 py-2.5 rounded-xl bg-orange-500 text-white text-xs font-extrabold whitespace-nowrap shadow-lg shadow-orange-500/35 transition";
+  renderAdminConversations();
+}
+
+function renderAdminConversations() {
+  const list = document.getElementById("adminConversationsList");
+  if (!list) return;
+
+  const search = (document.getElementById("adminTicketSearch").value || "").toLowerCase().trim();
+  const conversations = groupMessagesByConversation(ALL_CHAT_MESSAGES);
+
+  const filtered = conversations.filter(c => {
+    const matchesTab =
+      CONV_FILTER === "ALL" ||
+      (CONV_FILTER === "PENDING" && c.unreadCount > 0) ||
+      (CONV_FILTER === "DONE" && c.unreadCount === 0);
+
+    const matchesSearch =
+      String(c.Nom || "").toLowerCase().includes(search) ||
+      String(c.Numero || "").toLowerCase().includes(search) ||
+      c.messages.some(m => String(m.message || "").toLowerCase().includes(search));
+
+    return matchesTab && matchesSearch;
+  });
+
+  if (!filtered.length) {
+    list.innerHTML = '<div class="text-center text-slate-400 py-8 text-sm font-semibold">Aucune conversation trouvée.</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(c => {
+    const lastMsg = c.lastMessage || {};
+    const senderPrefix =
+      lastMsg.sender_type === "SSO ADMIN" ? "SSO ADMIN : " :
+      lastMsg.sender_type === "ORANGE RDC AI" ? "Orange RDC AI : " :
+      "Agent : ";
+
+    const previewText = lastMsg.message
+      ? senderPrefix + lastMsg.message
+      : (lastMsg.Photo ? senderPrefix + "[Photo jointe]" : "Conversation démarrée");
+
+    const unreadBadge = c.unreadCount > 0
+      ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500 text-white text-[10px] font-black shadow-md badge-pulse">${c.unreadCount} nouveau${c.unreadCount > 1 ? "x" : ""}</span>`
+      : `<span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-white/10 text-[10px] font-bold">Lu</span>`;
+
+    const safeConvId = escapeJS(c.conversation_id);
+
+    return `
+      <div onclick="openAdminConversation('${safeConvId}')" class="cursor-pointer p-4 bg-slate-950/90 border ${c.unreadCount > 0 ? "border-orange-500/55" : "border-white/10"} hover:border-orange-500 rounded-2xl transition flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-500/30 to-amber-500/10 border border-orange-500/40 text-orange-300 grid place-items-center font-black text-sm shrink-0">
+            ${escapeHTML((c.Nom || "A").slice(0, 2).toUpperCase())}
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <b class="text-sm font-extrabold text-white truncate">${escapeHTML(c.Nom || "Agent")}</b>
+              <span class="text-[11px] font-bold text-orange-400 shrink-0">+243 ${escapeHTML(c.Numero || "—")}</span>
+            </div>
+            <p class="text-xs text-slate-300 truncate mt-1">${escapeHTML(previewText)}</p>
+            <span class="text-[10px] text-slate-500 font-semibold mt-1 block">${escapeHTML(formatDateTime(lastMsg.Date))} • ${c.messages.length} message${c.messages.length > 1 ? "s" : ""}</span>
+          </div>
+        </div>
+        <div class="flex flex-col items-end gap-2 shrink-0">
+          ${unreadBadge}
+          <span class="text-xs text-orange-400 font-black">Ouvrir →</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+async function openAdminConversation(convId) {
+  if (!CURRENT_USER || CURRENT_USER.role !== "ADMIN") return;
+
+  ACTIVE_CONV_ID = convId;
+  LAST_RENDERED_ADMIN_THREAD_HASH = "";
+
+  document.getElementById("adminConvListView").classList.add("hidden");
+  document.getElementById("adminConvThreadView").classList.remove("hidden");
+
+  await renderAdminActiveThread();
+}
+
+function closeAdminConversation() {
+  ACTIVE_CONV_ID = null;
+  LAST_RENDERED_ADMIN_THREAD_HASH = "";
+  clearAdminThreadImage();
+
+  document.getElementById("adminConvThreadView").classList.add("hidden");
+  document.getElementById("adminConvListView").classList.remove("hidden");
+  renderAdminConversations();
+}
+
+async function renderAdminActiveThread() {
+  if (!ACTIVE_CONV_ID) return;
+
+  const conversations = groupMessagesByConversation(ALL_CHAT_MESSAGES);
+  const conv = conversations.find(c => c.conversation_id === ACTIVE_CONV_ID);
+  if (!conv) return;
+
+  document.getElementById("activeConvUserName").textContent = conv.Nom || "Agent";
+  document.getElementById("activeConvUserPhone").textContent = "+243 " + (conv.Numero || "—");
+
+  const unreadUserMsgs = conv.messages.filter(m => m.sender_type === "UTILISATEUR" && m.read_status !== "READ");
+  if (unreadUserMsgs.length > 0) {
+    await markMessagesAsRead(unreadUserMsgs);
+    conv.unreadCount = 0;
+  }
+
+  const threadContainer = document.getElementById("adminThreadMessages");
+  const currentHash = JSON.stringify(conv.messages.map(m => [m.message_id, m.sender_type, m.message, Boolean(m.Photo)]));
+  if (currentHash === LAST_RENDERED_ADMIN_THREAD_HASH && threadContainer.innerHTML.trim() !== "") {
+    return;
+  }
+  LAST_RENDERED_ADMIN_THREAD_HASH = currentHash;
+
+  threadContainer.innerHTML = conv.messages.map((m, idx) => renderMessageBubbleHTML(m, idx, "ADMIN")).join("");
+  threadContainer.scrollTop = threadContainer.scrollHeight;
+}
+
+function handleAdminThreadImageSelect(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    notify("Veuillez sélectionner une image valide.");
+    return;
+  }
+
+  compressImageFile(file, 320, 0.55, 25000, function(dataUrl) {
+    ADMIN_THREAD_IMAGE_DATA = dataUrl;
+    document.getElementById("adminThreadImgPreview").src = dataUrl;
+    document.getElementById("adminThreadImgBox").classList.remove("hidden");
+  });
+}
+
+function clearAdminThreadImage() {
+  ADMIN_THREAD_IMAGE_DATA = null;
+  const input = document.getElementById("adminThreadFileInput");
+  if (input) input.value = "";
+  const box = document.getElementById("adminThreadImgBox");
+  if (box) box.classList.add("hidden");
+}
+
+async function sendAdminDirectMessage() {
+  if (!CURRENT_USER || CURRENT_USER.role !== "ADMIN" || sessionStorage.getItem("portal_admin_token") !== ADMIN_SESSION_SECRET) {
+    notify("Sécurité : Authentification administrateur requise.");
+    return;
+  }
+
+  if (!ACTIVE_CONV_ID) return;
+
+  const input = document.getElementById("adminThreadInput");
+  const sendBtn = document.getElementById("adminThreadSendBtn");
+  const text = input.value.trim();
+  const imgData = ADMIN_THREAD_IMAGE_DATA;
+
+  if (!text && !imgData) {
+    notify("Écrivez un message ou joignez une photo.");
+    return;
+  }
+
+  const conversations = groupMessagesByConversation(ALL_CHAT_MESSAGES);
+  const conv = conversations.find(c => c.conversation_id === ACTIVE_CONV_ID);
+  if (!conv) return;
+
+  const adminMsgObj = {
+    conversation_id: conv.conversation_id,
+    message_id: makeId("ADM"),
+    user_id: conv.user_id || "",
+    Nom: conv.Nom || "Agent",
+    Numero: conv.Numero || "",
+    sender_type: "SSO ADMIN",
+    message: text || "[Photo jointe par SSO ADMIN]",
+    Photo: imgData || "",
+    Date: new Date().toISOString(),
+    read_status: "UNREAD"
+  };
+
+  input.value = "";
+  clearAdminThreadImage();
+  if (sendBtn) sendBtn.disabled = true;
+
+  try {
+    await persistChatMessage(adminMsgObj, true);
+    ALL_CHAT_MESSAGES.push(adminMsgObj);
+    LAST_RENDERED_ADMIN_THREAD_HASH = "";
+    await renderAdminActiveThread();
+    notify("Message envoyé en direct à l'agent !");
+  } catch (err) {
+    notify("Erreur d'envoi : " + err.message);
+  } finally {
+    if (sendBtn) sendBtn.disabled = false;
+  }
+}
+
+async function changeStatus(id,status){
+  if(!CURRENT_USER || CURRENT_USER.role!=="ADMIN"){
+    notify("Accès administrateur requis.");
+    return;
+  }
+
+  if(!confirm("Confirmer cette modification ?"))return;
+
+  try{
+    await api(
+      API_USERS+"/id/"+encodeURIComponent(id),
+      "PATCH",
+      {status:status}
+    );
+
+    notify(
+      status==="APPROVED"?"Compte activé avec succès.":
+      status==="SUSPENDED"?"Compte suspendu avec succès.":
+      "Compte remis en attente."
+    );
+
+    await loadAdminUsers(false);
+  }catch(error){
+    notify("Erreur : "+error.message);
+  }
+}
+
+async function deleteUser(id){
+  if(!CURRENT_USER || CURRENT_USER.role!=="ADMIN"){
+    notify("Accès administrateur requis.");
+    return;
+  }
+
+  if(!confirm("Supprimer définitivement ce compte ?"))return;
+
+  try{
+    await api(
+      API_USERS+"/id/"+encodeURIComponent(id),
+      "DELETE"
+    );
+
+    notify("Compte supprimé avec succès.");
+    await loadAdminUsers(false);
+  }catch(error){
+    notify("Impossible de supprimer ce compte : "+error.message);
+  }
+}
+
+async function loadStats(showFeedback=false){
+  try{
+    const data=await api(API_DOSSIERS);
+
+    let attente=0;
+    let encours=0;
+    let valide=0;
+    let rejete=0;
+
+    data.forEach(d=>{
+      const s=String(d.Statut||"").trim().toLowerCase();
+      if(s==="en attente"){
+        attente++;
+      }else if(s==="en cours"){
+        encours++;
+      }else if(s==="traité" || s==="traite" || s==="validé" || s==="valide"){
+        valide++;
+      }else if(s==="rejeté" || s==="rejete"){
+        rejete++;
+      }
+    });
+
+    animateCounter("nbAttente",attente);
+    animateCounter("nbCours",encours);
+    animateCounter("nbValide",valide);
+    animateCounter("nbRejete",rejete);
+
+    const nowTime=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+    document.getElementById("lastSyncLabel").textContent="Mis à jour à "+nowTime;
+
+    const rawLabels=["En attente","En cours","Validé","Rejeté"];
+    const processedLabels=rawLabels.map(wrapLabel);
+
+    const ctx=document.getElementById("statsChart").getContext("2d");
+
+    if(statsChart){
+      statsChart.destroy();
+    }
+
+    statsChart=new Chart(ctx,{
+      type:"doughnut",
+      data:{
+        labels:processedLabels,
+        datasets:[{
+          data:[attente,encours,valide,rejete],
+          backgroundColor:["#f59e0b","#3b82f6","#10b981","#ef4444"],
+          borderColor:"#0b1220",
+          borderWidth:4,
+          hoverOffset:10
+        }]
+      },
+      options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        cutout:"74%",
+        plugins:{
+          legend:{
+            position:"bottom",
+            labels:{
+              color:"#e2e8f0",
+              usePointStyle:true,
+              pointStyle:"circle",
+              boxWidth:9,
+              padding:18,
+              font:{family:"'Plus Jakarta Sans', sans-serif",size:12,weight:"700"}
+            }
+          },
+          tooltip:{
+            callbacks:{
+              title:function(tooltipItems){
+                const item=tooltipItems[0];
+                let label=item.chart.data.labels[item.dataIndex];
+                if(Array.isArray(label)){
+                  return label.join(" ");
+                }else{
+                  return label;
+                }
+              }
+            }
+          }
+        }
+      }
+    });
+
+    if(showFeedback) notify("Statistiques mises à jour.");
+
+  }catch(error){
+    notify("Impossible de charger les statistiques.");
+  }
+}
+
+restoreSession();
+</script>
+</body>
+</html>
